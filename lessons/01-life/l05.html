@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="learn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6つの係数で資金計画｜①ライフ L5｜FP2級 合格ナビ</title>
+  <meta name="description" content="終価・現価・年金終価・減債基金・資本回収・年金現価。6つの係数の使い分けを、選び方チャートと覚え方でマスター。実技頻出。">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main" class="section">
+    <article class="wrap prose stack-lg">
+      <header class="stack">
+        <div id="lesson-progress"></div>
+        <h1 style="margin:0">6つの係数で資金計画</h1>
+        <span class="lawdate">⚖️ 2025年4月1日時点の法令に基づく</span>
+        <div id="lesson-nav-top"></div>
+      </header>
+
+      <section class="stack">
+        <h2>① まずはストーリーで</h2>
+        <div class="dialog card">
+          <div class="bubble me"><div class="avatar">🙋‍♀️</div><div class="say"><div class="who">ミナミ</div>「10年後に300万円ためたい。毎年いくら積み立てればいい？」——こういうの、電卓でどう出すんですか？</div></div>
+          <div class="bubble sensei"><div class="avatar">🧑‍🏫</div><div class="say"><div class="who">タカギ先輩</div>そのための道具が<strong>6つの係数</strong>。表から係数を引いて<strong>掛け算1回</strong>で答えが出るんだ。ポイントは「今のお金か毎年のお金か」「求めたいのは何か」で<strong>どの係数を選ぶか</strong>。ここだけ間違えなければ得点源だよ。</div></div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>② 図解で理解する</h2>
+        <h3>係数の選び方チャート</h3>
+        <div class="card">
+          <svg viewBox="0 0 700 300" role="img" aria-label="6つの係数の選び方を示す分岐図">
+            <g font-size="12.5" fill="var(--c-ink)">
+              <rect x="250" y="10" width="200" height="40" rx="8" fill="var(--f-life)"></rect><text x="350" y="35" text-anchor="middle" fill="#fff" font-weight="700">何を求める？</text>
+              <!-- 一時金系 -->
+              <rect x="20" y="90" width="200" height="36" rx="8" fill="color-mix(in srgb,var(--f-life) 18%,transparent)" stroke="var(--f-life)"></rect><text x="120" y="113" text-anchor="middle">まとまったお金の増減</text>
+              <rect x="20" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="67" y="185" text-anchor="middle" font-weight="700">終価</text><text x="67" y="205" text-anchor="middle" font-size="11">今→将来</text>
+              <rect x="125" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="172" y="185" text-anchor="middle" font-weight="700">現価</text><text x="172" y="205" text-anchor="middle" font-size="11">将来→今</text>
+              <!-- 積立系 -->
+              <rect x="250" y="90" width="200" height="36" rx="8" fill="color-mix(in srgb,var(--f-life) 18%,transparent)" stroke="var(--f-life)"></rect><text x="350" y="113" text-anchor="middle">毎年“積み立てる”</text>
+              <rect x="250" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="297" y="180" text-anchor="middle" font-weight="700" font-size="11">年金終価</text><text x="297" y="200" text-anchor="middle" font-size="10.5">積立→将来合計</text>
+              <rect x="355" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="402" y="180" text-anchor="middle" font-weight="700" font-size="11">減債基金</text><text x="402" y="200" text-anchor="middle" font-size="10.5">目標→毎年積立</text>
+              <!-- 取崩系 -->
+              <rect x="480" y="90" width="200" height="36" rx="8" fill="color-mix(in srgb,var(--f-life) 18%,transparent)" stroke="var(--f-life)"></rect><text x="580" y="113" text-anchor="middle">毎年“受け取る”</text>
+              <rect x="480" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="527" y="180" text-anchor="middle" font-weight="700" font-size="11">資本回収</text><text x="527" y="200" text-anchor="middle" font-size="10.5">元本→毎年受取</text>
+              <rect x="585" y="150" width="95" height="90" rx="8" fill="var(--c-surface)" stroke="var(--c-line)"></rect><text x="632" y="180" text-anchor="middle" font-weight="700" font-size="11">年金現価</text><text x="632" y="200" text-anchor="middle" font-size="10.5">毎年受取→元本</text>
+            </g>
+            <g stroke="var(--f-life)" stroke-width="2" fill="none">
+              <path d="M300,50 L120,86"></path><path d="M350,50 L350,86"></path><path d="M400,50 L580,86"></path>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>③ 試験に対応する</h2>
+        <h3>6係数まとめ表</h3>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>係数</th><th>求めるもの</th><th>例</th></tr></thead>
+          <tbody>
+            <tr><td>終価係数</td><td>現在の額 → 将来の額</td><td>今の100万円は10年後いくら？</td></tr>
+            <tr><td>現価係数</td><td>将来の額 → 今必要な額</td><td>10年後に300万、今いくら預ける？</td></tr>
+            <tr><td>年金終価係数</td><td>毎年の積立 → 将来の合計</td><td>毎年20万積立、10年後いくら？</td></tr>
+            <tr><td>減債基金係数</td><td>将来の目標 → 毎年の積立額</td><td>10年後に300万、毎年いくら積む？</td></tr>
+            <tr><td>資本回収係数</td><td>今の元本 → 毎年の受取（返済）額</td><td>1,000万を10年で取り崩す、毎年いくら？</td></tr>
+            <tr><td>年金現価係数</td><td>毎年の受取 → 必要な元本</td><td>毎年100万を10年受け取る、元本いくら？</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tiny muted">3つのペアは互いに逆数：<strong>終価⇔現価</strong>／<strong>年金終価⇔減債基金</strong>／<strong>資本回収⇔年金現価</strong>。</p>
+
+        <div class="callout callout--trap"><div class="callout-title">⚠️ よく出る罠</div>
+          <ul style="margin:0">
+            <li><strong>減債基金</strong>（毎年の積立額を求める）と<strong>資本回収</strong>（毎年の取崩・返済額を求める）の取り違え。“貯める”か“取り崩す”かで判断。</li>
+            <li>ローンの毎年の返済額を求めるのは<strong>資本回収係数</strong>。</li>
+          </ul>
+        </div>
+        <div class="callout callout--tip"><div class="callout-title">💡 覚え方</div>
+          <p style="margin:0">名前が答え。<strong>「◯価」＝一時金、「年金◯」＝毎年</strong>。「<strong>減債基金＝これから貯める（積立額）</strong>」「<strong>資本回収＝すでにある元本を回収（受取・返済額）</strong>」。「現価・年金現価＝“今いくら必要？”」と覚えると迷いません。</p>
+        </div>
+        <p class="tiny muted">🧮 数値をいじって試せる<a href="../../tools/index.html">6つの係数の計算ツール</a>も用意しています（計算ツールページ）。</p>
+      </section>
+
+      <section><div class="callout callout--summary"><div class="callout-title">📝 この論点を1分で説明すると</div>
+        <p style="margin:0">6係数は「今のお金／毎年のお金」×「増やす／今必要／積立額／取崩額」で使い分ける。<strong>減債基金＝毎年の積立額</strong>、<strong>資本回収＝毎年の取崩・返済額</strong>の区別が最頻出。表から係数を引いて掛けるだけ。</p></div></section>
+
+      <section><h2>理解度チェック（3問）</h2><div id="checks"></div></section>
+      <section class="stack"><div id="complete"></div><div id="lesson-nav-bottom"></div></section>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/badges.js"></script>
+  <script src="../../assets/js/progress.js"></script>
+  <script src="../../assets/js/plan.js"></script>
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/tooltip.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    window.LESSON = { id: "01-life/l05", checks: [
+      { q: "「10年後に300万円を用意するため、毎年一定額を積み立てる。その毎年の積立額」を求めるとき使う係数はどれか。",
+        opts: ["減債基金係数", "資本回収係数", "年金終価係数"],
+        a: 0, exp: "将来の目標額から“毎年の積立額”を求めるのは減債基金係数です。" },
+      { q: "「手元の1,000万円を10年間、毎年一定額ずつ取り崩す。その毎年の受取額」を求めるとき使う係数はどれか。",
+        opts: ["年金現価係数", "資本回収係数", "現価係数"],
+        a: 1, exp: "今ある元本から“毎年の受取（回収）額”を求めるのは資本回収係数。ローンの毎年返済額もこれです。" },
+      { q: "「将来の目標額に対して、今いくら預ければよいか（一時金）」を求めるとき使う係数はどれか。",
+        opts: ["終価係数", "現価係数", "減債基金係数"],
+        a: 1, exp: "将来の額から“今必要な一時金”を求めるのは現価係数です。" }
+    ]};
+  </script>
+  <script src="../../assets/js/lesson.js"></script>
+</body>
+</html>

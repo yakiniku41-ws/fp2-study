@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="jitsugi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>実技演習（資産設計提案業務）｜FP2級 合格ナビ</title>
+  <meta name="description" content="日本FP協会「資産設計提案業務」形式の実技演習。CF表・6係数・保険証券・源泉徴収票・株式指標・不動産広告・法定相続分・FP業際を資料読み取り形式で演習。">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <style>
+    .jz-q{margin-top:14px;padding-top:14px;border-top:1px dashed var(--c-line)}
+    .jz-q:first-of-type{margin-top:0;padding-top:0;border-top:0}
+    .jz-label{font-weight:700;margin-bottom:6px;display:block}
+    .jz-input{min-height:var(--tap);padding:0 12px;border:1.5px solid var(--c-line);border-radius:10px;background:var(--c-surface);color:var(--c-ink);font:inherit;width:100%;max-width:220px}
+    .jz-unit{margin-left:6px;color:var(--c-ink-soft);font-size:.9em}
+    .jz-choice-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .jz-choice-row label{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 14px;border:1.5px solid var(--c-line);border-radius:var(--radius-pill);cursor:pointer}
+    .jz-result{margin-top:6px;font-size:.9em;font-weight:700}
+    .jz-result.ok{color:var(--c-mint)}
+    .jz-result.ng{color:var(--c-danger)}
+    .jz-exp{margin-top:4px;font-size:.85em;color:var(--c-ink-soft)}
+    .jz-score{margin-top:16px}
+    details.card{padding:0;overflow:hidden}
+    details.card > summary{list-style:none;cursor:pointer;padding:var(--sp-5);display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+    details.card > summary::-webkit-details-marker{display:none}
+    details.card > summary::before{content:"▸";color:var(--c-brand);transition:transform .2s}
+    details.card[open] > summary::before{transform:rotate(90deg)}
+    details.card > .jz-body{padding:0 var(--sp-5) var(--sp-5)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <div>
+        <h1 style="margin-bottom:4px">実技演習（資産設計提案業務）</h1>
+        <p class="muted" style="margin:0">日本FP協会の実技試験「資産設計提案業務」の頻出形式を再現。資料（表・証券・広告）を読み取り、電卓で解く手順を確認しながら解答しましょう。</p>
+        <span class="lawdate" style="margin-top:8px;display:inline-flex">⚖️ 2025年4月1日時点の法令に基づく</span>
+      </div>
+
+      <!-- ① CF表・BS 空欄補充 -->
+      <details class="card" open>
+        <summary>① キャッシュフロー表・個人バランスシートの空欄補充</summary>
+        <div class="jz-body jitsugi-problem">
+          <p class="muted">下表の空欄①〜③（キャッシュフロー表）、④（バランスシート）に入る金額を計算しましょう。単位：万円。</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>項目</th><th>現在</th><th>1年後</th><th>2年後</th></tr></thead>
+              <tbody>
+                <tr><td>給与収入（変動率2％）</td><td>500</td><td>空欄①</td><td>520</td></tr>
+                <tr><td>生活費（変動率1％）</td><td>300</td><td>303</td><td>空欄②</td></tr>
+                <tr><td>年間収支</td><td>—</td><td>207</td><td>214</td></tr>
+                <tr><td>金融資産残高（運用率1％）</td><td>200</td><td>409</td><td>空欄③</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="jz-q" data-type="num" data-a="510">
+            <span class="jz-label">空欄① 1年後の給与収入</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：510"><span class="jz-unit">万円</span>
+            <div class="jz-exp">給与収入は前年×(1+変動率)。500×1.02＝510万円。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="306">
+            <span class="jz-label">空欄② 2年後の生活費</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：306"><span class="jz-unit">万円</span>
+            <div class="jz-exp">300×1.01×1.01≒306万円（複利）。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="627">
+            <span class="jz-label">空欄③ 2年後の金融資産残高</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：627"><span class="jz-unit">万円</span>
+            <div class="jz-exp">前年残高×(1+運用率)＋年間収支＝409×1.01＋214≒627万円。</div>
+          </div>
+          <hr>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th colspan="2">資産</th><th colspan="2">負債・純資産</th></tr></thead>
+              <tbody>
+                <tr><td>預貯金</td><td>300</td><td>住宅ローン</td><td>1,500</td></tr>
+                <tr><td>株式・投信（時価）</td><td>200</td><td>自動車ローン</td><td>100</td></tr>
+                <tr><td>自宅（時価）</td><td>2,000</td><td>純資産</td><td>空欄④</td></tr>
+                <tr><td><strong>資産合計</strong></td><td><strong>2,600</strong></td><td><strong>負債・純資産合計</strong></td><td><strong>2,600</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="jz-q" data-type="num" data-a="1000">
+            <span class="jz-label">空欄④ 純資産</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：1000"><span class="jz-unit">万円</span>
+            <div class="jz-exp">純資産＝資産合計−負債合計＝2,600−1,600＝1,000万円。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ② 6つの係数 -->
+      <details class="card">
+        <summary>② 6つの係数を使った資金計画</summary>
+        <div class="jz-body jitsugi-problem">
+          <p class="muted">係数早見表（年利1％・10年）を使って計算します。</p>
+          <div class="table-wrap"><table class="data"><thead><tr><th>係数</th><th>10年・年利1％</th></tr></thead>
+            <tbody><tr><td>減債基金係数</td><td>0.0956</td></tr><tr><td>資本回収係数</td><td>0.1056</td></tr><tr><td>年金現価係数</td><td>9.4713</td></tr></tbody>
+          </table></div>
+          <div class="jz-q" data-type="choice" data-a="減債基金係数">
+            <span class="jz-label">Q1. 「10年後に300万円を用意するため、毎年いくら積み立てればよいか」を求めるのに使う係数はどれか。</span>
+            <div class="jz-choice-row">
+              <label><input type="radio" name="jz-r1" value="減債基金係数">減債基金係数</label>
+              <label><input type="radio" name="jz-r1" value="資本回収係数">資本回収係数</label>
+              <label><input type="radio" name="jz-r1" value="年金現価係数">年金現価係数</label>
+            </div>
+            <div class="jz-exp">将来の目標額から毎年の積立額を求めるのは減債基金係数。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="28.68">
+            <span class="jz-label">Q2. 上記の毎年の積立額はいくらか（300万円×0.0956）。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：28.68"><span class="jz-unit">万円</span>
+            <div class="jz-exp">300×0.0956＝28.68万円。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="316.8">
+            <span class="jz-label">Q3. 手元に3,000万円あり、10年間毎年一定額を取り崩す場合の毎年の受取額を、資本回収係数（10年1％＝0.1056）を用いて求めるといくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：317"><span class="jz-unit">万円</span>
+            <div class="jz-exp">3,000×0.1056＝316.8万円。今の元本から毎年の取崩額を求めるのは資本回収係数です。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ③ 保険証券の読み取り -->
+      <details class="card">
+        <summary>③ 保険証券の読み取り</summary>
+        <div class="jz-body jitsugi-problem">
+          <div style="border:2px solid var(--f-risk);border-radius:12px;overflow:hidden;margin-bottom:12px">
+            <div style="background:var(--f-risk);color:#fff;padding:8px 14px;font-weight:800">ご契約内容のお知らせ（定期保険特約付終身保険）</div>
+            <div class="table-wrap"><table class="data" style="border:0"><tbody>
+              <tr><th style="width:50%">終身保険金額（主契約）</th><td>200万円</td></tr>
+              <tr><th>定期保険特約保険金額</th><td>2,000万円</td></tr>
+              <tr><th>特定疾病保障特約保険金額</th><td>300万円</td></tr>
+              <tr><th>傷害特約保険金額</th><td>500万円（不慮の事故・災害による死亡等）</td></tr>
+              <tr><th>災害入院特約</th><td>入院日額 5,000円（災害による入院）</td></tr>
+              <tr><th>疾病入院特約</th><td>入院日額 5,000円（病気による入院）</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="2500">
+            <span class="jz-label">Q1. 被保険者が病気（がん以外）で死亡した場合の死亡保険金合計はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：2500"><span class="jz-unit">万円</span>
+            <div class="jz-exp">終身200＋定期特約2,000＋特定疾病保障特約300＝2,500万円。傷害特約は事故・災害のみのため対象外。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="3000">
+            <span class="jz-label">Q2. 被保険者が不慮の事故で死亡した場合の死亡保険金合計はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：3000"><span class="jz-unit">万円</span>
+            <div class="jz-exp">上記2,500万円に傷害特約500万円を加算し3,000万円。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="5">
+            <span class="jz-label">Q3. 被保険者が病気で12日間入院した場合の入院給付金はいくらか（入院日額5,000円）。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：6"><span class="jz-unit">万円</span>
+            <div class="jz-exp">疾病入院特約：5,000円×12日＝60,000円（6万円）。災害入院特約は対象外。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ④ 源泉徴収票からの所得税計算 -->
+      <details class="card">
+        <summary>④ 源泉徴収票からの所得税計算</summary>
+        <div class="jz-body jitsugi-problem">
+          <div style="border:2px solid var(--f-tax);border-radius:12px;overflow:hidden;margin-bottom:12px">
+            <div style="background:var(--f-tax);color:#fff;padding:8px 14px;font-weight:800">令和◯年分 給与所得の源泉徴収票（抜粋）</div>
+            <div class="table-wrap"><table class="data" style="border:0"><tbody>
+              <tr><th style="width:55%">① 支払金額（年収）</th><td>7,000,000円</td></tr>
+              <tr><th>② 給与所得控除後の金額</th><td>5,200,000円</td></tr>
+              <tr><th>③ 所得控除の額の合計額</th><td>1,800,000円</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="table-wrap"><table class="data"><thead><tr><th>課税所得</th><th>税率</th><th>控除額</th></tr></thead>
+            <tbody><tr><td>195万円超330万円以下</td><td>10％</td><td>97,500円</td></tr><tr><td>330万円超695万円以下</td><td>20％</td><td>427,500円</td></tr></tbody>
+          </table></div>
+          <div class="jz-q" data-type="num" data-a="340">
+            <span class="jz-label">Q1. 課税所得金額はいくらか（②−③、万円単位）。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：340"><span class="jz-unit">万円</span>
+            <div class="jz-exp">520万−180万＝340万円。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="252500">
+            <span class="jz-label">Q2. 上の速算表を使うと、所得税額（基準所得税額）はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：252500"><span class="jz-unit">円</span>
+            <div class="jz-exp">課税所得340万円は「330万円超695万円以下」の区分。340万円×20％−427,500円＝680,000円−427,500円＝252,500円。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ⑤ 株式・投資信託の指標計算 -->
+      <details class="card">
+        <summary>⑤ 株式・投資信託の指標計算</summary>
+        <div class="jz-body jitsugi-problem">
+          <div class="table-wrap"><table class="data"><tbody>
+            <tr><th style="width:50%">株価</th><td>1,200円</td></tr>
+            <tr><th>1株当たり純利益（EPS）</th><td>80円</td></tr>
+            <tr><th>1株当たり純資産（BPS）</th><td>600円</td></tr>
+            <tr><th>1株当たり配当金</th><td>24円</td></tr>
+          </tbody></table></div>
+          <div class="jz-q" data-type="num" data-a="15">
+            <span class="jz-label">Q1. PER（株価収益率）は何倍か。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：15"><span class="jz-unit">倍</span>
+            <div class="jz-exp">PER＝株価÷EPS＝1,200÷80＝15倍。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="2">
+            <span class="jz-label">Q2. PBR（株価純資産倍率）は何倍か。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：2"><span class="jz-unit">倍</span>
+            <div class="jz-exp">PBR＝株価÷BPS＝1,200÷600＝2倍。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="2">
+            <span class="jz-label">Q3. 配当利回りは何％か。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：2"><span class="jz-unit">％</span>
+            <div class="jz-exp">配当利回り＝配当÷株価×100＝24÷1,200×100＝2.0％。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ⑥ 不動産広告・建蔽率容積率 -->
+      <details class="card">
+        <summary>⑥ 不動産広告・建蔽率／容積率の計算</summary>
+        <div class="jz-body jitsugi-problem">
+          <div style="border:2px solid var(--f-estate);border-radius:12px;overflow:hidden;margin-bottom:12px">
+            <div style="background:var(--f-estate);color:#fff;padding:8px 14px;font-weight:800">売地｜◯◯市△△町</div>
+            <div class="table-wrap"><table class="data" style="border:0"><tbody>
+              <tr><th style="width:45%">土地面積</th><td>180㎡</td></tr>
+              <tr><th>用途地域</th><td>第一種住居地域</td></tr>
+              <tr><th>建蔽率／容積率</th><td>60％／200％</td></tr>
+              <tr><th>前面道路</th><td>幅員5m（住居系・法定乗数4/10）</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="108">
+            <span class="jz-label">Q1. 建築面積の上限はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：108"><span class="jz-unit">㎡</span>
+            <div class="jz-exp">180×60％＝108㎡。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="200">
+            <span class="jz-label">Q2. この土地に適用される容積率は何％か（前面道路幅員による制限を考慮）。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：200"><span class="jz-unit">％</span>
+            <div class="jz-exp">5m×4/10＝200％。指定容積率200％と同じなので200％が適用される。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="360">
+            <span class="jz-label">Q3. 延べ床面積の上限はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：360"><span class="jz-unit">㎡</span>
+            <div class="jz-exp">180×200％＝360㎡。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ⑦ 法定相続分・相続税の基礎控除 -->
+      <details class="card">
+        <summary>⑦ 法定相続分・相続税の基礎控除の計算</summary>
+        <div class="jz-body jitsugi-problem">
+          <p class="muted">被相続人が死亡し、相続人は配偶者と子3人（全員健在）です。</p>
+          <div class="jz-q" data-type="text" data-a="1/2">
+            <span class="jz-label">Q1. 配偶者の法定相続分は？（分数で入力：例 1/2）</span>
+            <input class="jz-input" type="text" placeholder="例：1/2">
+            <div class="jz-exp">配偶者と子が相続人の場合、配偶者は1/2。</div>
+          </div>
+          <div class="jz-q" data-type="text" data-a="1/6">
+            <span class="jz-label">Q2. 子1人あたりの法定相続分は？（分数で入力：例 1/6）</span>
+            <input class="jz-input" type="text" placeholder="例：1/6">
+            <div class="jz-exp">子全体で1/2を3人で均等分割 →（1/2）÷3＝1/6。</div>
+          </div>
+          <div class="jz-q" data-type="num" data-a="5400">
+            <span class="jz-label">Q3. 相続税の基礎控除額はいくらか。</span>
+            <input class="jz-input" type="text" inputmode="decimal" placeholder="例：5400"><span class="jz-unit">万円</span>
+            <div class="jz-exp">3,000万円＋600万円×4人（配偶者＋子3人）＝5,400万円。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+      <!-- ⑧ FPの倫理と関連法規（第1問形式） -->
+      <details class="card">
+        <summary>⑧ FPの倫理と関連法規（業際）｜実技第1問の定番パターン</summary>
+        <div class="jz-body jitsugi-problem">
+          <p class="muted">次の各記述について、コンプライアンス上の適切・不適切を判定してください。</p>
+          <div class="jz-q" data-type="choice" data-a="適切">
+            <span class="jz-label">ア．生命保険募集人の登録を受けていないFPが、顧客に生命保険の一般的な商品性について説明した。</span>
+            <div class="jz-choice-row">
+              <label><input type="radio" name="jz-e1" value="適切">適切</label>
+              <label><input type="radio" name="jz-e1" value="不適切">不適切</label>
+            </div>
+            <div class="jz-exp">募集・勧誘にあたらない一般的な説明は登録がなくても行えます。</div>
+          </div>
+          <div class="jz-q" data-type="choice" data-a="不適切">
+            <span class="jz-label">イ．税理士資格を有していないFPが、無償で顧客の確定申告書を作成した。</span>
+            <div class="jz-choice-row">
+              <label><input type="radio" name="jz-e2" value="適切">適切</label>
+              <label><input type="radio" name="jz-e2" value="不適切">不適切</label>
+            </div>
+            <div class="jz-exp">税務書類の作成・税務代理は無償でも税理士の独占業務です。</div>
+          </div>
+          <div class="jz-q" data-type="choice" data-a="適切">
+            <span class="jz-label">ウ．社会保険労務士資格を有していないFPが、顧客の公的年金の受給見込み額を一般的な方法で試算した。</span>
+            <div class="jz-choice-row">
+              <label><input type="radio" name="jz-e3" value="適切">適切</label>
+              <label><input type="radio" name="jz-e3" value="不適切">不適切</label>
+            </div>
+            <div class="jz-exp">一般的な試算・説明は資格がなくても行えます（申請書類の作成・提出代行は不可）。</div>
+          </div>
+          <div class="jz-q" data-type="choice" data-a="不適切">
+            <span class="jz-label">エ．弁護士資格を有していないFPが、顧客の依頼を受けて有償で遺産分割協議書を作成した。</span>
+            <div class="jz-choice-row">
+              <label><input type="radio" name="jz-e4" value="適切">適切</label>
+              <label><input type="radio" name="jz-e4" value="不適切">不適切</label>
+            </div>
+            <div class="jz-exp">個別の法律事務（書類作成の代理等）は弁護士の独占業務です。</div>
+          </div>
+          <button class="btn btn--primary jz-check" style="margin-top:16px">採点する</button>
+          <div class="jz-score"></div>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/badges.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/plan.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/tooltip.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function () {
+      function normalizeNum(str) {
+        if (str == null) return NaN;
+        return parseFloat(String(str).replace(/,/g, "").replace(/[^\d.\-]/g, ""));
+      }
+      function normalizeText(str) {
+        return String(str || "").trim().replace(/\s+/g, "");
+      }
+      function checkProblem(problem) {
+        var qs = problem.querySelectorAll(".jz-q");
+        var score = 0;
+        qs.forEach(function (q) {
+          var type = q.getAttribute("data-type");
+          var a = q.getAttribute("data-a");
+          var ok = false;
+          var oldResult = q.querySelector(".jz-result"); if (oldResult) oldResult.remove();
+          if (type === "num") {
+            var input = q.querySelector(".jz-input");
+            var v = normalizeNum(input.value);
+            var av = normalizeNum(a);
+            var tol = Math.max(1, Math.abs(av) * 0.02);
+            ok = !isNaN(v) && Math.abs(v - av) <= tol;
+          } else if (type === "text") {
+            var input2 = q.querySelector(".jz-input");
+            ok = normalizeText(input2.value) === normalizeText(a);
+          } else if (type === "choice") {
+            var checked = q.querySelector('input[type="radio"]:checked');
+            ok = !!checked && checked.value === a;
+          }
+          if (ok) score++;
+          var res = document.createElement("div");
+          res.className = "jz-result " + (ok ? "ok" : "ng");
+          res.textContent = ok ? "⭕ 正解" : "❌ 不正解（正解: " + a + "）";
+          q.appendChild(res);
+        });
+        var scoreBox = problem.querySelector(".jz-score");
+        scoreBox.innerHTML = '<div class="callout ' + (score === qs.length ? "callout--summary" : "callout--tip") + '">採点結果：' + score + " / " + qs.length + " 問正解</div>";
+        return { score: score, total: qs.length };
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".jitsugi-problem .jz-check").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var problem = btn.closest(".jitsugi-problem");
+            checkProblem(problem);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

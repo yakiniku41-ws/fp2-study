@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="learn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>建築基準法（用途地域・建蔽率/容積率）｜⑤不動産 L5｜FP2級 合格ナビ</title>
+  <meta name="description" content="接道義務・建蔽率・容積率の計算を敷地図でマスター。前面道路幅員による容積率制限や緩和・加重平均まで。実技頻出。">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main" class="section">
+    <article class="wrap prose stack-lg">
+      <header class="stack">
+        <div id="lesson-progress"></div>
+        <h1 style="margin:0">建築基準法（用途地域・建蔽率/容積率）</h1>
+        <span class="lawdate">⚖️ 2025年4月1日時点の法令に基づく</span>
+        <div id="lesson-nav-top"></div>
+      </header>
+
+      <section class="stack">
+        <h2>① まずはストーリーで</h2>
+        <div class="dialog card">
+          <div class="bubble me"><div class="avatar">🙋‍♀️</div><div class="say"><div class="who">ミナミ</div>同じ広さの土地でも、建てられる家の大きさが違うって本当ですか？</div></div>
+          <div class="bubble sensei"><div class="avatar">🧑‍🏫</div><div class="say"><div class="who">タカギ先輩</div>本当。<button class="term" data-term="kenpei-ritsu">建蔽率</button>で“1階の広さ”、<button class="term" data-term="yoseki-ritsu">容積率</button>で“床の合計”が決まる。角地や防火地域で緩和も。ここは実技の計算頻出だから、図で押さえよう。</div></div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>② 図解で理解する</h2>
+        <h3>建蔽率と容積率</h3>
+        <div class="card">
+          <svg viewBox="0 0 700 210" role="img" aria-label="敷地に対する建築面積（建蔽率）と延べ床面積（容積率）">
+            <rect x="40" y="30" width="200" height="150" fill="color-mix(in srgb,var(--f-estate) 10%,transparent)" stroke="var(--f-estate)"></rect>
+            <rect x="80" y="70" width="120" height="90" fill="color-mix(in srgb,var(--f-estate) 35%,transparent)" stroke="var(--f-estate)"></rect>
+            <text x="140" y="20" text-anchor="middle" font-size="12" fill="var(--c-ink)">敷地（上から見た図）</text>
+            <text x="140" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-ink)">建築面積</text>
+            <text x="55" y="175" font-size="11" fill="var(--c-ink-soft)">敷地面積</text>
+            <line x1="300" y1="40" x2="300" y2="170" stroke="var(--c-line)"></line>
+            <g font-size="12.5" fill="var(--c-ink)">
+              <text x="330" y="70" font-weight="700">建蔽率 ＝ 建築面積 ÷ 敷地面積</text>
+              <text x="330" y="95" font-size="11.5" fill="var(--c-ink-soft)">「どれだけ横に建てられるか」</text>
+              <text x="330" y="135" font-weight="700">容積率 ＝ 延べ床面積 ÷ 敷地面積</text>
+              <text x="330" y="160" font-size="11.5" fill="var(--c-ink-soft)">「床の合計をどれだけ積めるか」</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>③ 試験に対応する</h2>
+        <h3>基本ルールと計算</h3>
+        <div class="table-wrap"><table class="data">
+          <tbody>
+            <tr><td>接道義務</td><td>建築物の敷地は<strong>幅員4m以上の道路に2m以上</strong>接すること</td></tr>
+            <tr><td>セットバック</td><td>幅員4m未満の道（2項道路）は中心線から2m後退。後退部分は敷地面積に算入しない</td></tr>
+            <tr><td>建築面積の上限</td><td>敷地面積 × 建蔽率</td></tr>
+            <tr><td>延べ床面積の上限</td><td>敷地面積 × 容積率</td></tr>
+            <tr><td>前面道路による容積率制限</td><td>前面道路幅員が<strong>12m未満</strong>のときは「幅員(m)×法定乗数（住居系4/10・その他6/10）」と指定容積率の<strong>小さい方</strong></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>建蔽率の緩和</h3>
+        <ul>
+          <li><strong>特定行政庁指定の角地</strong>：＋10％</li>
+          <li><strong>防火地域内の耐火建築物</strong>など：＋10％（建蔽率80%指定地域では建蔽率の制限がなくなる場合も）</li>
+          <li>両方満たせば＋20％</li>
+        </ul>
+        <div class="callout"><strong>計算例：</strong>敷地200㎡・建蔽率60％・容積率200％・前面道路4m（住居系）の場合<br>
+          建築面積上限＝200×60％＝<strong>120㎡</strong>／道路による容積率＝4×4/10＝160％＜指定200％なので<strong>160％採用</strong>→ 延べ床上限＝200×160％＝<strong>320㎡</strong></div>
+
+        <h3>2つの用途地域にまたがる場合</h3>
+        <p>建蔽率・容積率は、各地域の面積で按分した<strong>加重平均</strong>で求めます。</p>
+
+        <div class="callout callout--trap"><div class="callout-title">⚠️ よく出る罠</div>
+          <ul style="margin:0">
+            <li>前面道路が<strong>12m未満</strong>のときは、指定容積率と「幅員×乗数」の<strong>小さい方</strong>を採用。</li>
+            <li>2以上の地域にまたがる敷地は<strong>加重平均</strong>で計算。</li>
+            <li>接道義務は<strong>幅員4m以上に2m以上</strong>接する。</li>
+          </ul>
+        </div>
+        <div class="callout callout--tip"><div class="callout-title">💡 覚え方</div>
+          <p style="margin:0">「<strong>建蔽率＝横、容積率＝縦（床の合計）</strong>」。角地・防火で「<strong>＋10％ずつ</strong>」。道路12m未満は「<strong>幅×乗数と指定の小さい方</strong>」。</p>
+          <p class="tiny muted" style="margin:6px 0 0">🧮 敷地条件を入れて試せる<a href="../../tools/index.html">建蔽率/容積率の計算ツール</a>も用意しています。</p>
+        </div>
+      </section>
+
+      <section><div class="callout callout--summary"><div class="callout-title">📝 この論点を1分で説明すると</div>
+        <p style="margin:0"><strong>建築面積＝敷地×建蔽率</strong>、<strong>延べ床面積＝敷地×容積率</strong>。接道義務は幅員4m以上に2m以上。前面道路<strong>12m未満は「幅員×乗数」と指定容積率の小さい方</strong>。角地・防火で建蔽率＋10％、複数地域は加重平均。</p></div></section>
+
+      <section><h2>理解度チェック（3問）</h2><div id="checks"></div></section>
+      <section class="stack"><div id="complete"></div><div id="lesson-nav-bottom"></div></section>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/badges.js"></script>
+  <script src="../../assets/js/progress.js"></script>
+  <script src="../../assets/js/plan.js"></script>
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/tooltip.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    window.LESSON = { id: "05-realestate/l05", checks: [
+      { q: "敷地面積300㎡、建蔽率50％の土地に建てられる建築面積の上限はいくらか。", opts: ["600㎡", "150㎡", "50㎡"], a: 1, exp: "建築面積＝敷地300㎡×建蔽率50％＝150㎡。" },
+      { q: "前面道路の幅員が5m（住居系、乗数4/10）、指定容積率が300％の場合、適用される容積率はいくらか。", opts: ["300％", "200％", "500％"], a: 1, exp: "5×4/10＝200％。指定300％より小さいので200％が適用されます。" },
+      { q: "建築物の敷地の接道義務に関する記述として正しいものはどれか。", opts: ["幅員4m以上の道路に2m以上接する", "幅員2m以上の道路に4m以上接する", "道路に接していなくてよい"], a: 0, exp: "原則、幅員4m以上の道路に2m以上接する必要があります。" }
+    ]};
+  </script>
+  <script src="../../assets/js/lesson.js"></script>
+</body>
+</html>

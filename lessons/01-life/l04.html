@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="learn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人バランスシート｜①ライフ L4｜FP2級 合格ナビ</title>
+  <meta name="description" content="個人バランスシートの読み方と純資産の計算。時価評価・解約返戻金のポイントを図解でマスター。実技頻出。">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main" class="section">
+    <article class="wrap prose stack-lg">
+      <header class="stack">
+        <div id="lesson-progress"></div>
+        <h1 style="margin:0">個人バランスシート</h1>
+        <span class="lawdate">⚖️ 2025年4月1日時点の法令に基づく</span>
+        <div id="lesson-nav-top"></div>
+      </header>
+
+      <section class="stack">
+        <h2>① まずはストーリーで</h2>
+        <div class="dialog card">
+          <div class="bubble me"><div class="avatar">🙋‍♀️</div><div class="say"><div class="who">ミナミ</div>キャッシュフロー表は“お金の流れ”ですよね。今の“財産の状態”はどう見るんですか？</div></div>
+          <div class="bubble sensei"><div class="avatar">🧑‍🏫</div><div class="say"><div class="who">タカギ先輩</div>そこで<strong>個人バランスシート</strong>。左に<button class="term" data-term="kakei-bs">資産</button>、右に負債を並べて、差額が<strong>純資産</strong>。会社の決算書の家庭版だね。ポイントは金額を<strong>“今売ったらいくら”＝時価</strong>で書くこと。</div></div>
+          <div class="bubble me"><div class="avatar">🙋‍♀️</div><div class="say"><div class="who">ミナミ</div>保険はどう書くんですか？</div></div>
+          <div class="bubble sensei"><div class="avatar">🧑‍🏫</div><div class="say"><div class="who">タカギ先輩</div>保険は今解約したら戻る<button class="term" data-term="kaiyaku-henreikin">解約返戻金</button>相当額で計上するよ。</div></div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>② 図解で理解する</h2>
+        <h3>資産 − 負債 ＝ 純資産</h3>
+        <div class="card">
+          <svg viewBox="0 0 700 260" role="img" aria-label="個人バランスシートの構造。左に資産、右に負債と純資産">
+            <text x="175" y="20" text-anchor="middle" font-weight="700" fill="var(--c-ink)">資産（時価）</text>
+            <text x="525" y="20" text-anchor="middle" font-weight="700" fill="var(--c-ink)">負債・純資産</text>
+            <!-- 資産 -->
+            <rect x="30" y="30" width="290" height="200" rx="10" fill="color-mix(in srgb,var(--f-life) 16%,transparent)" stroke="var(--f-life)"></rect>
+            <g font-size="13" fill="var(--c-ink)"><text x="45" y="60">預貯金 300</text><text x="45" y="90">株式・投信（時価）200</text><text x="45" y="120">保険（解約返戻金）100</text><text x="45" y="150">自宅（時価）2,000</text><text x="45" y="210" font-weight="700">合計 2,600</text></g>
+            <!-- 負債 -->
+            <rect x="380" y="30" width="290" height="110" rx="10" fill="color-mix(in srgb,var(--c-danger) 12%,transparent)" stroke="var(--c-danger)"></rect>
+            <g font-size="13" fill="var(--c-ink)"><text x="395" y="60">住宅ローン 1,500</text><text x="395" y="90">自動車ローン 100</text><text x="395" y="125" font-weight="700">負債合計 1,600</text></g>
+            <!-- 純資産 -->
+            <rect x="380" y="150" width="290" height="80" rx="10" fill="color-mix(in srgb,var(--c-mint) 16%,transparent)" stroke="var(--c-mint)"></rect>
+            <text x="525" y="185" text-anchor="middle" font-weight="700" fill="var(--c-ink)">純資産</text>
+            <text x="525" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="var(--c-mint)">1,000</text>
+          </svg>
+          <p class="tiny muted" style="margin:8px 0 0">（単位：万円）純資産＝資産2,600 − 負債1,600 ＝ <strong>1,000万円</strong>。左右の合計は必ず一致します（資産＝負債＋純資産）。</p>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>③ 試験に対応する</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>項目</th><th>計上する金額</th></tr></thead>
+          <tbody>
+            <tr><td>株式・投資信託</td><td>作成時点の<strong>時価</strong></td></tr>
+            <tr><td>生命保険</td><td><strong>解約返戻金</strong>相当額（保険金額ではない）</td></tr>
+            <tr><td>不動産（自宅等）</td><td>作成時点の<strong>時価</strong>（購入価格ではない）</td></tr>
+            <tr><td>ローン残高</td><td>作成時点の<strong>残債</strong></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout callout--trap"><div class="callout-title">⚠️ よく出る罠</div>
+          <ul style="margin:0">
+            <li>不動産や株式は<strong>購入時の価格ではなく“時価”</strong>で計上。</li>
+            <li>生命保険は<strong>死亡保険金額ではなく解約返戻金</strong>で計上。</li>
+            <li>純資産は「資産−負債」。左右の合計が一致するかで検算できる。</li>
+          </ul>
+        </div>
+        <div class="callout callout--tip"><div class="callout-title">💡 覚え方</div>
+          <p style="margin:0">全部「<strong>いま換金したらいくら？</strong>」で統一。保険も“いま解約したら”＝解約返戻金。</p>
+        </div>
+      </section>
+
+      <section><div class="callout callout--summary"><div class="callout-title">📝 この論点を1分で説明すると</div>
+        <p style="margin:0">個人BSは左に資産（<strong>時価</strong>）、右に負債、差額が<strong>純資産＝資産−負債</strong>。保険は<strong>解約返戻金</strong>、不動産・株式は<strong>時価</strong>で書く。左右の合計は一致する。</p></div></section>
+
+      <section><h2>理解度チェック（3問）</h2><div id="checks"></div></section>
+      <section class="stack"><div id="complete"></div><div id="lesson-nav-bottom"></div></section>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/badges.js"></script>
+  <script src="../../assets/js/progress.js"></script>
+  <script src="../../assets/js/plan.js"></script>
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/tooltip.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    window.LESSON = { id: "01-life/l04", checks: [
+      { q: "資産合計3,000万円、負債合計1,800万円のとき、純資産はいくらか。",
+        opts: ["4,800万円", "1,200万円", "1,800万円"],
+        a: 1, exp: "純資産＝資産−負債＝3,000−1,800＝1,200万円。" },
+      { q: "個人バランスシートで生命保険を計上する金額として正しいものはどれか。",
+        opts: ["死亡保険金額", "既払込保険料の総額", "作成時点の解約返戻金相当額"],
+        a: 2, exp: "“いま解約したら戻る額”＝解約返戻金相当額で計上します。" },
+      { q: "個人バランスシートで自宅（不動産）を計上する金額として適切なものはどれか。",
+        opts: ["購入時の価格", "作成時点の時価", "固定資産税評価額の2倍"],
+        a: 1, exp: "資産は原則として作成時点の時価で計上します。" }
+    ]};
+  </script>
+  <script src="../../assets/js/lesson.js"></script>
+</body>
+</html>

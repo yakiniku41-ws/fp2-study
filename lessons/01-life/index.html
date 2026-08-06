@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="learn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>①ライフプランニングと資金計画｜FP2級 合格ナビ</title>
+  <meta name="description" content="社会保険・公的年金・住宅ローン・6つの係数。ライフプランニングと資金計画の全12レッスン。">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script>
+    (function () { try { var s = JSON.parse(localStorage.getItem("fp2nav:v1")); var t = s && s.settings && s.settings.theme; if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <nav class="tiny muted"><a href="../../index.html">ホーム</a> ／ 学習 ／ <strong>①ライフプランニングと資金計画</strong></nav>
+
+      <div class="card" style="border-left:6px solid var(--f-life)">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="font-size:2.6rem">🗺️</div>
+          <div style="min-width:0;flex:1">
+            <h1 style="margin:0 0 4px">① ライフプランニングと資金計画</h1>
+            <p class="muted" style="margin:0">家計の設計図づくりが土台。社会保険・公的年金・ローン・6つの係数など、実技(資産設計提案業務)でも毎回問われる超重要分野です。</p>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+          <div class="progress progress--field" style="flex:1;--field-color:var(--f-life)" id="field-bar"><span></span></div>
+          <span class="tiny muted" id="field-pct">0/12</span>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg">
+        <h2 style="margin:0 0 8px">レッスン一覧</h2>
+        <p class="tiny muted" style="margin:0 0 12px">⭐が多いほど頻出・高配点。上から順に進めるのがおすすめです。</p>
+        <div id="lesson-list"><p class="muted">読み込み中…</p></div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <h2 style="margin:0 0 8px">腕試し</h2>
+        <p class="muted" style="margin:0 0 12px">レッスンを終えたら、分野まとめクイズで定着度をチェック。</p>
+        <a class="btn btn--accent" href="../../quiz/index.html#01-life">ライフ分野のクイズへ</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/badges.js"></script>
+  <script src="../../assets/js/progress.js"></script>
+  <script src="../../assets/js/plan.js"></script>
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/tooltip.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    (function () {
+      var FIELD = "01-life";
+      function stars(w) { return "★".repeat(w) + "☆".repeat(3 - w); }
+      function render() {
+        var pr = Progress.fieldProgress(FIELD);
+        document.getElementById("field-bar").style.setProperty("--v", pr.pct);
+        document.getElementById("field-pct").textContent = pr.done + "/" + pr.total;
+        var list = Progress.lessonsOf(FIELD);
+        var ol = document.createElement("ol");
+        ol.className = "sugoroku";
+        list.forEach(function (l) {
+          var done = Store.isLessonDone(l.id);
+          var li = document.createElement("li");
+          li.className = "station";
+          li.style.setProperty("--field-color", "var(--f-life)");
+          li.innerHTML =
+            '<a class="coin" href="' + l.id.split("/")[1] + '.html" data-done="' + done + '" aria-label="レッスン' + l.n + 'へ" style="text-decoration:none;font-size:18px;font-weight:800">' + l.n + "</a>" +
+            '<div class="body"><a href="' + l.id.split("/")[1] + '.html"><h3 style="margin:0 0 2px">' + l.title + "</h3></a>" +
+            '<div class="meta"><span class="stars tiny">' + stars(l.w) + "</span>" +
+            '<span class="tiny muted">約' + l.min + "分</span>" +
+            (done ? '<span class="chip" style="background:color-mix(in srgb,var(--c-mint) 18%,transparent);color:var(--c-mint)">完了</span>' : "") +
+            "</div></div>";
+          ol.appendChild(li);
+        });
+        var box = document.getElementById("lesson-list");
+        box.innerHTML = ""; box.appendChild(ol);
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        Progress.load().then(function () { render(); document.addEventListener("store:change", render); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="tools">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>計算ツール｜FP2級 合格ナビ</title>
+  <meta name="description" content="6つの係数計算機・所得税簡易計算・法定相続分判定・複利積立シミュレーター・建蔽率容積率計算・相続税の基礎控除計算。数字を変えて体験しながら学ぶインタラクティブツール。">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <style>
+    .tool-form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end}
+    .tool-field{display:flex;flex-direction:column;gap:4px}
+    .tool-field label{font-size:.85rem;font-weight:700;color:var(--c-ink-soft)}
+    .tool-field input,.tool-field select{min-height:var(--tap);padding:0 12px;border:1.5px solid var(--c-line);border-radius:10px;background:var(--c-surface);color:var(--c-ink);font:inherit}
+    .tool-result{margin-top:16px;padding:16px;border-radius:var(--radius);background:var(--c-bg-tint)}
+    .tool-result .big{font-size:1.8rem;font-weight:800;color:var(--c-brand)}
+    nav.tool-nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:calc(var(--header-h) + 8px);z-index:10;background:var(--c-bg);padding:8px 0}
+    nav.tool-nav a{padding:6px 14px;border-radius:var(--radius-pill);background:var(--c-bg-tint);font-size:.85rem;font-weight:700;color:var(--c-ink-soft);text-decoration:none}
+    nav.tool-nav a:hover{background:color-mix(in srgb,var(--c-brand) 14%,transparent);color:var(--c-brand)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <div>
+        <h1 style="margin-bottom:4px">計算ツール</h1>
+        <p class="muted" style="margin:0">数値を変えて結果が変わる体験で、公式を「意味」で理解しましょう。</p>
+      </div>
+
+      <nav class="tool-nav">
+        <a href="#coef">6つの係数</a>
+        <a href="#tax">所得税簡易計算</a>
+        <a href="#souzoku">法定相続分</a>
+        <a href="#kiso">相続税の基礎控除</a>
+        <a href="#chikuseki">複利積立シミュレーター</a>
+        <a href="#kenpei">建蔽率／容積率</a>
+      </nav>
+
+      <!-- 6つの係数 -->
+      <section id="coef" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">🧮 6つの係数 計算機</h2>
+        <p class="tiny muted" style="margin:0">用途を選び、金額・年数・年利を入れると係数と結果を自動計算します。</p>
+        <div class="tool-form">
+          <div class="tool-field">
+            <label for="coef-type">求めたいもの</label>
+            <select id="coef-type">
+              <option value="fv">終価：今の額 → n年後の額</option>
+              <option value="pv">現価：n年後の額 → 今必要な額</option>
+              <option value="fva">年金終価：毎年の積立 → n年後の合計</option>
+              <option value="sff">減債基金：目標額 → 毎年の積立額</option>
+              <option value="crf">資本回収：今の元本 → 毎年の受取額</option>
+              <option value="pva">年金現価：毎年の受取 → 必要な元本</option>
+            </select>
+          </div>
+          <div class="tool-field"><label for="coef-amount">金額（万円）</label><input id="coef-amount" type="number" value="300" min="0"></div>
+          <div class="tool-field"><label for="coef-years">年数</label><input id="coef-years" type="number" value="10" min="1" max="60"></div>
+          <div class="tool-field"><label for="coef-rate">年利（％）</label><input id="coef-rate" type="number" value="1" min="0" max="20" step="0.1"></div>
+        </div>
+        <div class="tool-result" id="coef-result"></div>
+      </section>
+
+      <!-- 所得税簡易計算 -->
+      <section id="tax" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">🧾 所得税 簡易計算機</h2>
+        <p class="tiny muted" style="margin:0">給与収入から給与所得控除・所得控除を引いて、超過累進税率で概算税額を計算します（2025年4月時点の速算表・簡易版）。</p>
+        <div class="tool-form">
+          <div class="tool-field"><label for="tax-income">給与収入（万円）</label><input id="tax-income" type="number" value="600" min="0" step="1"></div>
+          <div class="tool-field"><label for="tax-deduction">所得控除の合計（万円）</label><input id="tax-deduction" type="number" value="150" min="0" step="1"></div>
+        </div>
+        <div class="tool-result" id="tax-result"></div>
+        <p class="tiny muted" style="margin:0">⚠️ 給与所得控除・税率は簡易版です。2025年度税制改正の影響で実際の控除額は変わる場合があります。目安としてご利用ください。</p>
+      </section>
+
+      <!-- 法定相続分 -->
+      <section id="souzoku" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">👪 法定相続分 判定ツール</h2>
+        <p class="tiny muted" style="margin:0">家族構成を選ぶと、法定相続分を図とテキストで表示します。</p>
+        <div class="tool-form">
+          <div class="tool-field">
+            <label for="sz-spouse">配偶者</label>
+            <select id="sz-spouse"><option value="yes">あり</option><option value="no">なし</option></select>
+          </div>
+          <div class="tool-field">
+            <label for="sz-kind">血族相続人の順位</label>
+            <select id="sz-kind">
+              <option value="child">子（第1順位）</option>
+              <option value="parent">直系尊属（第2順位）</option>
+              <option value="sibling">兄弟姉妹（第3順位）</option>
+              <option value="none">血族相続人なし</option>
+            </select>
+          </div>
+          <div class="tool-field"><label for="sz-count">血族相続人の人数</label><input id="sz-count" type="number" value="2" min="0" max="10"></div>
+        </div>
+        <div class="tool-result" id="sz-result"></div>
+      </section>
+
+      <!-- 相続税の基礎控除 -->
+      <section id="kiso" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">📐 相続税の基礎控除 計算機</h2>
+        <div class="tool-form">
+          <div class="tool-field"><label for="kiso-n">法定相続人の数</label><input id="kiso-n" type="number" value="3" min="0" max="15"></div>
+        </div>
+        <div class="tool-result" id="kiso-result"></div>
+      </section>
+
+      <!-- 複利積立シミュレーター -->
+      <section id="chikuseki" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">📈 複利・積立シミュレーター</h2>
+        <p class="tiny muted" style="margin:0">毎年一定額を積み立てたときの資産推移を折れ線グラフで表示します。</p>
+        <div class="tool-form">
+          <div class="tool-field"><label for="ck-init">初期資産（万円）</label><input id="ck-init" type="number" value="0" min="0"></div>
+          <div class="tool-field"><label for="ck-annual">毎年の積立額（万円）</label><input id="ck-annual" type="number" value="24" min="0"></div>
+          <div class="tool-field"><label for="ck-rate">想定利回り（％）</label><input id="ck-rate" type="number" value="3" min="0" max="20" step="0.1"></div>
+          <div class="tool-field"><label for="ck-years">年数</label><input id="ck-years" type="number" value="20" min="1" max="60"></div>
+        </div>
+        <div id="ck-chart" style="max-width:600px;margin-top:12px"></div>
+        <div class="tool-result" id="ck-result"></div>
+      </section>
+
+      <!-- 建蔽率／容積率 -->
+      <section id="kenpei" class="card card--pad-lg stack" style="scroll-margin-top:calc(var(--header-h) + 60px)">
+        <h2 style="margin:0">🏠 建蔽率／容積率 計算機</h2>
+        <div class="tool-form">
+          <div class="tool-field"><label for="kp-area">敷地面積（㎡）</label><input id="kp-area" type="number" value="180" min="0"></div>
+          <div class="tool-field"><label for="kp-kenpei">指定建蔽率（％）</label><input id="kp-kenpei" type="number" value="60" min="0" max="100"></div>
+          <div class="tool-field"><label for="kp-yoseki">指定容積率（％）</label><input id="kp-yoseki" type="number" value="200" min="0" max="1000"></div>
+          <div class="tool-field"><label for="kp-road">前面道路幅員（m）</label><input id="kp-road" type="number" value="5" min="0" max="30" step="0.1"></div>
+          <div class="tool-field">
+            <label for="kp-zone">用途地域の系統</label>
+            <select id="kp-zone"><option value="0.4">住居系（乗数4/10）</option><option value="0.6">その他（乗数6/10）</option></select>
+          </div>
+        </div>
+        <div class="tool-result" id="kp-result"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/badges.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/plan.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/tooltip.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      function fmt(n, digits) {
+        digits = digits == null ? 2 : digits;
+        if (!isFinite(n)) return "—";
+        var r = Math.round(n * Math.pow(10, digits)) / Math.pow(10, digits);
+        return r.toLocaleString("ja-JP", { maximumFractionDigits: digits });
+      }
+
+      /* ---------- 6つの係数 ---------- */
+      function calcCoef() {
+        var type = document.getElementById("coef-type").value;
+        var amount = parseFloat(document.getElementById("coef-amount").value) || 0;
+        var years = parseFloat(document.getElementById("coef-years").value) || 0;
+        var ratePct = parseFloat(document.getElementById("coef-rate").value) || 0;
+        var r = ratePct / 100;
+        var out = document.getElementById("coef-result");
+        if (years <= 0) { out.innerHTML = '<p class="muted" style="margin:0">年数を1以上にしてください。</p>'; return; }
+
+        var pow = Math.pow(1 + r, years);
+        var label, coefName, coefVal, resultVal, unit = "万円";
+        if (type === "fv") { coefName = "終価係数"; coefVal = pow; resultVal = amount * pow; label = years + "年後の金額"; }
+        else if (type === "pv") { coefName = "現価係数"; coefVal = 1 / pow; resultVal = amount / pow; label = "今必要な金額"; }
+        else if (type === "fva") { coefName = "年金終価係数"; coefVal = r === 0 ? years : (pow - 1) / r; resultVal = amount * coefVal; label = years + "年後の合計額"; }
+        else if (type === "sff") { coefName = "減債基金係数"; coefVal = r === 0 ? 1 / years : r / (pow - 1); resultVal = amount * coefVal; label = "毎年の積立額"; }
+        else if (type === "crf") { coefName = "資本回収係数"; coefVal = r === 0 ? 1 / years : (r * pow) / (pow - 1); resultVal = amount * coefVal; label = "毎年の受取（返済）額"; }
+        else { coefName = "年金現価係数"; coefVal = r === 0 ? years : (1 - 1 / pow) / r; resultVal = amount * coefVal; label = "今必要な元本"; }
+
+        out.innerHTML =
+          '<p style="margin:0">使用する係数：<strong>' + coefName + "</strong>（" + fmt(coefVal, 4) + "）</p>" +
+          '<p style="margin:8px 0 0">' + label + '：<span class="big">' + fmt(resultVal) + " " + unit + "</span></p>";
+      }
+      ["coef-type", "coef-amount", "coef-years", "coef-rate"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcCoef);
+        document.getElementById(id).addEventListener("change", calcCoef);
+      });
+
+      /* ---------- 所得税簡易計算 ---------- */
+      var TAX_BRACKETS = [
+        { max: 195, rate: 0.05, deduct: 0 },
+        { max: 330, rate: 0.10, deduct: 9.75 },
+        { max: 695, rate: 0.20, deduct: 42.75 },
+        { max: 900, rate: 0.23, deduct: 63.6 },
+        { max: 1800, rate: 0.33, deduct: 153.6 },
+        { max: 4000, rate: 0.40, deduct: 279.6 },
+        { max: Infinity, rate: 0.45, deduct: 479.6 }
+      ];
+      function empDeduction(income) {
+        // 簡易版 給与所得控除（万円）
+        if (income <= 162.5) return Math.min(income, 55);
+        if (income <= 180) return income * 0.4 - 10;
+        if (income <= 360) return income * 0.3 + 8;
+        if (income <= 660) return income * 0.2 + 44;
+        if (income <= 850) return income * 0.1 + 110;
+        return 195;
+      }
+      function calcTax() {
+        var income = parseFloat(document.getElementById("tax-income").value) || 0;
+        var deduction = parseFloat(document.getElementById("tax-deduction").value) || 0;
+        var empDed = empDeduction(income);
+        var salaryIncome = Math.max(0, income - empDed);
+        var taxable = Math.max(0, salaryIncome - deduction);
+        var bracket = TAX_BRACKETS.filter(function (b) { return taxable <= b.max; })[0] || TAX_BRACKETS[TAX_BRACKETS.length - 1];
+        var tax = Math.max(0, taxable * bracket.rate - bracket.deduct);
+        document.getElementById("tax-result").innerHTML =
+          '<p style="margin:0">給与所得控除（概算）：' + fmt(empDed) + "万円 → 給与所得：" + fmt(salaryIncome) + "万円</p>" +
+          '<p style="margin:4px 0">課税所得金額：' + fmt(taxable) + "万円（税率 " + (bracket.rate * 100) + "%）</p>" +
+          '<p style="margin:8px 0 0">概算の所得税額：<span class="big">' + fmt(tax) + " 万円</span></p>";
+      }
+      ["tax-income", "tax-deduction"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcTax);
+      });
+
+      /* ---------- 法定相続分 ---------- */
+      function calcSouzoku() {
+        var spouse = document.getElementById("sz-spouse").value === "yes";
+        var kind = document.getElementById("sz-kind").value;
+        var count = Math.max(0, parseInt(document.getElementById("sz-count").value, 10) || 0);
+        var out = document.getElementById("sz-result");
+        if (kind === "none") count = 0;
+
+        var spouseShare = 0, blocShare = 0, blocLabel = "";
+        if (spouse && count > 0) {
+          if (kind === "child") { spouseShare = 1 / 2; blocShare = 1 / 2; blocLabel = "子"; }
+          else if (kind === "parent") { spouseShare = 2 / 3; blocShare = 1 / 3; blocLabel = "直系尊属"; }
+          else { spouseShare = 3 / 4; blocShare = 1 / 4; blocLabel = "兄弟姉妹"; }
+        } else if (spouse && count === 0) { spouseShare = 1; blocShare = 0; }
+        else if (!spouse && count > 0) { spouseShare = 0; blocShare = 1; blocLabel = kind === "child" ? "子" : kind === "parent" ? "直系尊属" : "兄弟姉妹"; }
+
+        var perPerson = count > 0 ? blocShare / count : 0;
+        function frac(x) {
+          if (x === 0) return "0";
+          if (x === 1) return "1（全部）";
+          // 簡易分数表示
+          for (var d = 1; d <= 24; d++) { if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return Math.round(x * d) + "/" + d; }
+          return fmt(x, 4);
+        }
+
+        var html = '<div class="grid grid-2">';
+        html += '<div><p style="margin:0" class="tiny muted">配偶者</p><p class="big" style="margin:0">' + frac(spouseShare) + "</p></div>";
+        html += '<div><p style="margin:0" class="tiny muted">' + (blocLabel || "血族相続人") + (count > 0 ? "（1人あたり）" : "") + '</p><p class="big" style="margin:0">' + (count > 0 ? frac(perPerson) : "—") + "</p></div>";
+        html += "</div>";
+        if (!spouse && count === 0) html = '<p class="muted" style="margin:0">相続人がいません（条件を見直してください）。</p>';
+        out.innerHTML = html;
+      }
+      ["sz-spouse", "sz-kind", "sz-count"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcSouzoku);
+        document.getElementById(id).addEventListener("change", calcSouzoku);
+      });
+
+      /* ---------- 相続税の基礎控除 ---------- */
+      function calcKiso() {
+        var n = Math.max(0, parseInt(document.getElementById("kiso-n").value, 10) || 0);
+        var val = 3000 + 600 * n;
+        document.getElementById("kiso-result").innerHTML =
+          '<p style="margin:0">3,000万円 ＋ 600万円 × ' + n + "人</p>" +
+          '<p style="margin:8px 0 0">基礎控除額：<span class="big">' + fmt(val, 0) + " 万円</span></p>";
+      }
+      document.getElementById("kiso-n").addEventListener("input", calcKiso);
+
+      /* ---------- 複利積立シミュレーター ---------- */
+      function calcChikuseki() {
+        var init = parseFloat(document.getElementById("ck-init").value) || 0;
+        var annual = parseFloat(document.getElementById("ck-annual").value) || 0;
+        var rate = (parseFloat(document.getElementById("ck-rate").value) || 0) / 100;
+        var years = Math.max(1, parseInt(document.getElementById("ck-years").value, 10) || 1);
+        var series = [init];
+        var v = init;
+        for (var i = 0; i < years; i++) { v = v * (1 + rate) + annual; series.push(v); }
+        Charts.render("#ck-chart", Charts.line(series, { label: years + "年間の資産推移" }));
+        var totalContrib = init + annual * years;
+        document.getElementById("ck-result").innerHTML =
+          '<p style="margin:0">' + years + "年後の資産額：<span class=\"big\">" + fmt(v, 0) + " 万円</span></p>" +
+          '<p class="tiny muted" style="margin:6px 0 0">元本合計 ' + fmt(totalContrib, 0) + "万円／運用による増加分 " + fmt(v - totalContrib, 0) + "万円</p>";
+      }
+      ["ck-init", "ck-annual", "ck-rate", "ck-years"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcChikuseki);
+      });
+
+      /* ---------- 建蔽率／容積率 ---------- */
+      function calcKenpei() {
+        var area = parseFloat(document.getElementById("kp-area").value) || 0;
+        var kenpei = parseFloat(document.getElementById("kp-kenpei").value) || 0;
+        var yoseki = parseFloat(document.getElementById("kp-yoseki").value) || 0;
+        var road = parseFloat(document.getElementById("kp-road").value) || 0;
+        var mult = parseFloat(document.getElementById("kp-zone").value) || 0.4;
+
+        var buildArea = area * (kenpei / 100);
+        var roadYoseki = road * mult * 100; // %
+        var appliedYoseki = road > 0 && road < 12 ? Math.min(yoseki, roadYoseki) : yoseki;
+        var floorArea = area * (appliedYoseki / 100);
+
+        document.getElementById("kp-result").innerHTML =
+          '<div class="grid grid-3">' +
+            '<div><p class="tiny muted" style="margin:0">建築面積の上限</p><p class="big" style="margin:0">' + fmt(buildArea, 1) + " ㎡</p></div>" +
+            '<div><p class="tiny muted" style="margin:0">適用容積率</p><p class="big" style="margin:0">' + fmt(appliedYoseki, 1) + " %</p>" +
+              (road > 0 && road < 12 && roadYoseki < yoseki ? '<p class="tiny" style="margin:2px 0 0;color:var(--c-accent)">道路幅員による制限が適用中</p>' : '') +
+            '</div>' +
+            '<div><p class="tiny muted" style="margin:0">延べ床面積の上限</p><p class="big" style="margin:0">' + fmt(floorArea, 1) + " ㎡</p></div>" +
+          "</div>";
+      }
+      ["kp-area", "kp-kenpei", "kp-yoseki", "kp-road", "kp-zone"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcKenpei);
+        document.getElementById(id).addEventListener("change", calcKenpei);
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        calcCoef(); calcTax(); calcSouzoku(); calcKiso(); calcChikuseki(); calcKenpei();
+      });
+    })();
+  </script>
+</body>
+</html>

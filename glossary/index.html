@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="glossary">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用語集｜FP2級 合格ナビ</title>
+  <meta name="description" content="FP2級の頻出用語を五十音順・分野別に検索できる用語集。ふりがな・一言定義つき。">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <style>
+    .gl-search{min-height:var(--tap);padding:0 16px;border:1.5px solid var(--c-line);border-radius:var(--radius-pill);background:var(--c-surface);color:var(--c-ink);font:inherit;width:100%}
+    .gl-filters{display:flex;gap:8px;flex-wrap:wrap}
+    .gl-filter{min-height:36px;padding:0 14px;border-radius:var(--radius-pill);border:1.5px solid var(--c-line);background:var(--c-surface);color:var(--c-ink-soft);font-size:.85rem;font-weight:700;cursor:pointer}
+    .gl-filter[aria-pressed="true"]{background:var(--c-brand);color:#fff;border-color:var(--c-brand)}
+    .gl-item{padding:14px 0;border-bottom:1px solid var(--c-line)}
+    .gl-item:last-child{border-bottom:0}
+    .gl-name{font-weight:800;font-size:1.05rem}
+    .gl-yomi{color:var(--c-ink-soft);font-weight:400;font-size:.85em;margin-left:6px}
+    .gl-def{margin:4px 0 0;color:var(--c-ink)}
+    .gl-index-nav{display:flex;flex-wrap:wrap;gap:4px;position:sticky;top:calc(var(--header-h) + 8px);background:var(--c-bg);padding:8px 0;z-index:10}
+    .gl-index-nav a{min-width:28px;text-align:center;padding:4px 6px;border-radius:6px;font-size:.8rem;color:var(--c-ink-soft);text-decoration:none}
+    .gl-index-nav a:hover{background:var(--c-bg-tint);color:var(--c-brand)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <div>
+        <h1 style="margin-bottom:4px">用語集</h1>
+        <p class="muted" style="margin:0">五十音順に並んだ頻出用語集。分野で絞り込んだり、キーワード検索もできます。</p>
+      </div>
+
+      <div class="card card--pad-lg stack">
+        <input class="gl-search" id="gl-search" type="search" placeholder="用語を検索（例：路線価、PER、扶養控除…）" aria-label="用語を検索">
+        <div class="gl-filters" id="gl-filters" role="group" aria-label="分野で絞り込み"></div>
+      </div>
+
+      <div id="gl-list" class="card card--pad-lg"><p class="muted">読み込み中…</p></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/badges.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/plan.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/tooltip.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      var TERMS = [], FIELDS = [];
+      var activeField = "all", query = "";
+
+      function fieldMeta(fid) { return FIELDS.filter(function (f) { return f.id === fid; })[0]; }
+
+      function renderFilters() {
+        var box = document.getElementById("gl-filters");
+        var chips = [{ id: "all", short: "すべて", icon: "📚", color: "--c-brand" }].concat(FIELDS);
+        box.innerHTML = chips.map(function (f) {
+          return '<button class="gl-filter" data-f="' + f.id + '" aria-pressed="' + (f.id === activeField) + '">' + (f.icon || "") + " " + (f.short || f.name) + "</button>";
+        }).join("");
+        Array.prototype.forEach.call(box.querySelectorAll(".gl-filter"), function (btn) {
+          btn.addEventListener("click", function () {
+            activeField = btn.getAttribute("data-f");
+            renderFilters(); renderList();
+          });
+        });
+      }
+
+      function renderList() {
+        var list = TERMS.filter(function (t) {
+          var matchField = activeField === "all" || t.field === activeField;
+          var q = query.trim();
+          var matchQuery = !q || t.name.indexOf(q) !== -1 || (t.yomi || "").indexOf(q) !== -1 || t.def.indexOf(q) !== -1;
+          return matchField && matchQuery;
+        }).sort(function (a, b) { return (a.yomi || a.name).localeCompare(b.yomi || b.name, "ja"); });
+
+        var box = document.getElementById("gl-list");
+        if (!list.length) { box.innerHTML = '<p class="muted" style="margin:0">該当する用語が見つかりませんでした。</p>'; return; }
+
+        box.innerHTML = list.map(function (t) {
+          var f = fieldMeta(t.field);
+          return '<div class="gl-item">' +
+            '<span class="gl-name">' + t.name + (t.yomi ? '<span class="gl-yomi">（' + t.yomi + "）</span>" : "") + "</span>" +
+            (f ? ' <span class="chip chip--field" style="background:var(' + f.color + ')">' + f.icon + " " + f.short + "</span>" : "") +
+            '<p class="gl-def">' + t.def + "</p>" +
+          "</div>";
+        }).join("");
+      }
+
+      document.getElementById("gl-search").addEventListener("input", function (e) {
+        query = e.target.value; renderList();
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        Progress.load().then(function (d) {
+          FIELDS = d.fields;
+          fetch("../assets/data/glossary.json").then(function (r) { return r.json(); }).then(function (data) {
+            TERMS = data.terms || [];
+            renderFilters();
+            renderList();
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

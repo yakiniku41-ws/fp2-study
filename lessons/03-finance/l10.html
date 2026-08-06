@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="learn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポートフォリオ理論（分散投資・相関）｜③金融 L10｜FP2級 合格ナビ</title>
+  <meta name="description" content="期待収益率の加重平均計算、リスク（標準偏差）、相関係数と分散投資の効果を図解でマスター。">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem("fp2nav:v1"));var t=s&&s.settings&&s.settings.theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+  <main id="main" class="section">
+    <article class="wrap prose stack-lg">
+      <header class="stack">
+        <div id="lesson-progress"></div>
+        <h1 style="margin:0">ポートフォリオ理論（分散投資・相関）</h1>
+        <span class="lawdate">⚖️ 2025年4月1日時点の情報に基づく</span>
+        <div id="lesson-nav-top"></div>
+      </header>
+
+      <section class="stack">
+        <h2>① まずはストーリーで</h2>
+        <div class="dialog card">
+          <div class="bubble me"><div class="avatar">🙋‍♀️</div><div class="say"><div class="who">ミナミ</div>「卵は一つのカゴに盛るな」って投資でよく聞きます。分けるとなんでリスクが下がるんですか？</div></div>
+          <div class="bubble sensei"><div class="avatar">🧑‍🏫</div><div class="say"><div class="who">タカギ先輩</div>値動きの<strong>クセが違う資産</strong>を組み合わせると、片方が下がってもう片方が上がって、全体のブレが小さくなる。カギは<strong>相関係数</strong>。−1に近いほどリスク低減効果が大きいんだ。</div></div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>② 図解で理解する</h2>
+        <h3>相関係数と分散効果</h3>
+        <div class="card">
+          <svg viewBox="0 0 700 150" role="img" aria-label="相関係数が-1に近いほど分散投資のリスク低減効果が大きい">
+            <line x1="60" y1="120" x2="660" y2="120" stroke="var(--c-line)"></line>
+            <text x="60" y="140" text-anchor="middle" font-size="12" fill="var(--c-danger)">−1</text>
+            <text x="360" y="140" text-anchor="middle" font-size="12" fill="var(--c-ink-soft)">0</text>
+            <text x="660" y="140" text-anchor="middle" font-size="12" fill="var(--c-ink-soft)">+1</text>
+            <polygon points="60,110 660,40 660,110" fill="color-mix(in srgb,var(--c-mint) 18%,transparent)"></polygon>
+            <text x="150" y="95" font-size="12" font-weight="700" fill="var(--c-mint)">効果 大</text>
+            <text x="560" y="60" font-size="12" fill="var(--c-ink-soft)">効果 小（同じ動き）</text>
+            <text x="360" y="25" text-anchor="middle" font-size="12.5" fill="var(--c-ink)">相関係数が小さい（−1に近い）ほどリスク低減効果は大きい</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>③ 試験に対応する</h2>
+        <h3>期待収益率は「加重平均」</h3>
+        <div class="card">
+          <p style="margin:0 0 6px">A（期待収益率5%）を60%、B（期待収益率2%）を40%で組み合わせると：</p>
+          <p style="margin:0"><code>5% × 0.6 ＋ 2% × 0.4 ＝ 3.0% ＋ 0.8% ＝ <strong>3.8%</strong></code></p>
+          <p class="tiny muted" style="margin:6px 0 0">ポートフォリオの<strong>期待収益率</strong>は各資産の期待収益率を組入比率で加重平均するだけ。</p>
+        </div>
+        <div class="table-wrap"><table class="data">
+          <tbody>
+            <tr><td>リスク（標準偏差）</td><td>収益率の<strong>ブレの大きさ</strong>。大きいほど不確実</td></tr>
+            <tr><td>相関係数</td><td>−1〜+1。<strong>−1に近いほど分散効果大</strong>、+1なら分散効果なし</td></tr>
+            <tr><td>ポートフォリオの期待収益率</td><td>各資産の期待収益率の<strong>加重平均</strong></td></tr>
+            <tr><td>シャープレシオ</td><td>（収益率−無リスク金利）÷標準偏差。大きいほど効率的</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout callout--trap"><div class="callout-title">⚠️ よく出る罠</div>
+          <ul style="margin:0">
+            <li>期待収益率は<strong>加重平均</strong>だが、<strong>リスク（標準偏差）は単純な加重平均にはならない</strong>（相関で下がる）。</li>
+            <li>相関係数が<strong>＋1のとき分散効果はゼロ</strong>、<strong>−1に近いほど効果が大きい</strong>。</li>
+          </ul>
+        </div>
+        <div class="callout callout--tip"><div class="callout-title">💡 覚え方</div>
+          <p style="margin:0">「<strong>収益は加重平均、リスクは相関でしぼむ</strong>」。相関は「<strong>マイナスほどよく効く</strong>」。</p>
+        </div>
+      </section>
+
+      <section><div class="callout callout--summary"><div class="callout-title">📝 この論点を1分で説明すると</div>
+        <p style="margin:0">ポートフォリオの<strong>期待収益率＝各資産の加重平均</strong>。リスクは標準偏差で表し、<strong>相関係数が−1に近いほど分散投資のリスク低減効果が大きい</strong>（＋1で効果なし）。収益は平均でも、リスクは相関で下がる点がポイント。</p></div></section>
+
+      <section><h2>理解度チェック（3問）</h2><div id="checks"></div></section>
+      <section class="stack"><div id="complete"></div><div id="lesson-nav-bottom"></div></section>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/badges.js"></script>
+  <script src="../../assets/js/progress.js"></script>
+  <script src="../../assets/js/plan.js"></script>
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/tooltip.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    window.LESSON = { id: "03-finance/l10", checks: [
+      { q: "期待収益率4%の資産Aを50%、期待収益率6%の資産Bを50%組み入れたポートフォリオの期待収益率はいくらか。", opts: ["4.0%", "5.0%", "10.0%"], a: 1, exp: "4%×0.5＋6%×0.5＝5.0%。期待収益率は加重平均です。" },
+      { q: "分散投資のリスク低減効果が最も大きくなる相関係数はどれか。", opts: ["＋1", "0", "−1に近い値"], a: 2, exp: "相関係数が−1に近いほどリスク低減効果は大きくなります。" },
+      { q: "投資におけるリスク（標準偏差）の意味として正しいものはどれか。", opts: ["必ず損をする確率", "収益率のブレ（振れ幅）の大きさ", "手数料の高さ"], a: 1, exp: "リスク（標準偏差）は収益率のブレの大きさを表し、上下両方向の不確実性です。" }
+    ]};
+  </script>
+  <script src="../../assets/js/lesson.js"></script>
+</body>
+</html>

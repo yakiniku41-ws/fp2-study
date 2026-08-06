@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="record">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学習記録｜FP2級 合格ナビ</title>
+  <meta name="description" content="進捗・連続学習日数・弱点レーダー・獲得バッジ・学習プランをまとめて確認できるダッシュボード。">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("fp2nav:v1"));
+        var t = s && s.settings && s.settings.theme;
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <div>
+        <h1 style="margin-bottom:4px">学習記録</h1>
+        <p class="muted" style="margin:0">あなたの積み上げを見える化。次の一手もここから。</p>
+      </div>
+
+      <!-- 上段: 全体進捗 + ストリーク -->
+      <div class="grid grid-2">
+        <div class="card" style="display:flex;align-items:center;gap:var(--sp-5)">
+          <div id="overall-ring" style="width:150px;flex:0 0 auto"></div>
+          <div class="stack">
+            <h2 style="margin:0">全体進捗</h2>
+            <p class="muted" id="overall-sub" style="margin:0">—</p>
+          </div>
+        </div>
+        <div class="card stack">
+          <h2 style="margin:0">継続の記録</h2>
+          <div class="streak-big"><span class="flame">🔥</span><div><span class="n" id="streak-n">0</span><span class="muted"> 日連続</span></div></div>
+          <p class="muted" id="streak-sub" style="margin:0">—</p>
+        </div>
+      </div>
+
+      <!-- 分野別進捗 -->
+      <section class="card stack">
+        <h2 style="margin:0">分野別の進捗</h2>
+        <div id="field-bars" class="stack"></div>
+      </section>
+
+      <!-- 弱点レーダー + 今日の復習 -->
+      <div class="grid grid-2">
+        <section class="card stack">
+          <h2 style="margin:0">弱点分析</h2>
+          <p class="tiny muted" style="margin:0">クイズの分野別正答率。外側ほど得意です。</p>
+          <div id="radar" style="max-width:340px;margin-inline:auto"></div>
+          <div class="callout callout--tip" id="advice"><div class="callout-title">📌 次にやるべきこと</div><span id="advice-body">クイズに挑戦するとここに提案が出ます。</span></div>
+        </section>
+        <section class="card stack">
+          <h2 style="margin:0">今日の復習（間隔反復）</h2>
+          <p class="tiny muted" style="margin:0">間違えた問題を1日後→3日後→7日後に再出題します。</p>
+          <div id="srs-body" class="stack"></div>
+        </section>
+      </div>
+
+      <!-- 学習プラン -->
+      <section class="card stack">
+        <h2 style="margin:0">学習プラン（試験日から逆算）</h2>
+        <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:flex-end">
+          <label class="stack" style="gap:4px">
+            <span class="tiny muted">受験予定日</span>
+            <input type="date" id="exam-date" style="min-height:var(--tap);padding:0 12px;border:1.5px solid var(--c-line);border-radius:10px;background:var(--c-surface);color:var(--c-ink);font:inherit">
+          </label>
+          <button class="btn btn--primary" id="gen-plan">プランを作成</button>
+        </div>
+        <div id="plan-out" class="stack"></div>
+      </section>
+
+      <!-- バッジ -->
+      <section class="card stack">
+        <h2 style="margin:0">獲得バッジ</h2>
+        <div id="badge-grid" class="badge-grid"></div>
+      </section>
+
+      <!-- データ管理 -->
+      <section class="card stack">
+        <h2 style="margin:0">データの管理</h2>
+        <p class="tiny muted" style="margin:0">🔒 学習データはこの端末のブラウザ内にのみ保存されています。機種変更やバックアップにはJSONの書き出し／読み込みをご利用ください。</p>
+        <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+          <button class="btn btn--ghost btn--sm" id="btn-export">データを書き出す</button>
+          <button class="btn btn--ghost btn--sm" id="btn-import">データを読み込む</button>
+          <button class="btn btn--ghost btn--sm" id="btn-reset" style="color:var(--c-danger)">すべてリセット</button>
+        </div>
+        <textarea id="io-area" hidden rows="6" style="width:100%;font-family:monospace;font-size:.8rem;border:1px solid var(--c-line);border-radius:10px;padding:10px;background:var(--c-bg-tint);color:var(--c-ink)"></textarea>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/badges.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/plan.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/tooltip.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      var DATA;
+
+      function renderTop() {
+        var o = Progress.overall();
+        Charts.render("#overall-ring", Charts.donut(o.total ? o.done / o.total : 0, { size: 150 }));
+        document.getElementById("overall-sub").textContent = "完了 " + o.done + " / " + o.total + " レッスン";
+        var s = Store.getStreak();
+        document.getElementById("streak-n").textContent = s.count;
+        document.getElementById("streak-sub").textContent =
+          s.best > 0 ? ("自己ベスト " + s.best + " 日。おかえりなさい、今日も一歩ずつ。") : "はじめの一歩を踏み出しましょう。";
+      }
+
+      function renderFieldBars() {
+        var box = document.getElementById("field-bars");
+        box.innerHTML = DATA.fields.map(function (f) {
+          var pr = Progress.fieldProgress(f.id);
+          return '<div>' +
+            '<div style="display:flex;justify-content:space-between;margin-bottom:4px">' +
+              '<a href="../lessons/' + f.id + '/index.html" style="font-weight:700;font-size:.9rem">' + f.icon + " " + f.name + "</a>" +
+              '<span class="tiny muted">' + pr.done + "/" + pr.total + "（" + pr.pct + "%）</span>" +
+            "</div>" +
+            '<div class="progress progress--field" style="--v:' + pr.pct + ';--field-color:var(' + f.color + ')"><span></span></div>' +
+          "</div>";
+        }).join("");
+      }
+
+      function renderRadar() {
+        var stats = Store.getQuizStats();
+        var data = DATA.fields.map(function (f) {
+          var st = stats[f.id];
+          var v = (st && st.answered) ? st.correct / st.answered : 0;
+          return { label: f.short, value: v };
+        });
+        Charts.render("#radar", Charts.radar(data, { size: 320 }));
+        // 助言: 最も正答率が低い(かつ着手済み)分野 or 未着手分野
+        var advice = document.getElementById("advice-body");
+        var worst = null;
+        DATA.fields.forEach(function (f) {
+          var st = stats[f.id];
+          var v = (st && st.answered) ? st.correct / st.answered : null;
+          if (v !== null && (worst === null || v < worst.v)) worst = { f: f, v: v };
+        });
+        var untouched = DATA.fields.filter(function (f) { return Progress.fieldProgress(f.id).done === 0; });
+        if (worst && worst.v < 0.6) {
+          advice.innerHTML = "<strong>" + worst.f.name + "</strong> の正答率が " + Math.round(worst.v * 100) +
+            "% と伸びしろあり。<a href='../lessons/" + worst.f.id + "/index.html'>この分野を復習</a>しましょう。";
+        } else if (untouched.length) {
+          advice.innerHTML = "次は <strong>" + untouched[0].name + "</strong> に着手しましょう。<a href='../lessons/" + untouched[0].id + "/index.html'>開く</a>";
+        } else {
+          advice.textContent = "バランス良く学習できています。模試で総仕上げを！";
+        }
+      }
+
+      function renderSrs() {
+        var body = document.getElementById("srs-body");
+        var n = Store.srsDue().length;
+        var total = Store.srsCount();
+        if (total === 0) {
+          body.innerHTML = '<p class="muted" style="margin:0">まだ復習キューはありません。クイズで間違えた問題が自動でここに登録されます。</p>';
+          return;
+        }
+        body.innerHTML =
+          '<p style="margin:0">復習待ち <strong style="color:var(--c-accent);font-size:1.4rem">' + n + '</strong> 問 ／ 登録中 ' + total + ' 問</p>' +
+          (n > 0
+            ? '<a class="btn btn--accent" href="../quiz/index.html#review">今日の復習を始める</a>'
+            : '<p class="tiny muted" style="margin:0">今日ぶんの復習は完了。よく頑張りました！</p>');
+      }
+
+      function renderBadges() {
+        var grid = document.getElementById("badge-grid");
+        grid.innerHTML = Badges.catalog().map(function (b) {
+          var owned = Store.hasBadge(b.id);
+          return '<div class="badge ' + (owned ? "" : "locked") + '" title="' + b.desc + '">' +
+            '<div class="medal">' + (owned ? b.icon : "🔒") + "</div>" +
+            '<div class="b-name">' + b.name + "</div>" +
+            '<div class="tiny muted">' + (owned ? "獲得済み" : b.desc) + "</div>" +
+          "</div>";
+        }).join("");
+      }
+
+      function renderPlan(res) {
+        var out = document.getElementById("plan-out");
+        if (res.error) { out.innerHTML = '<div class="callout callout--trap">' + res.error + "</div>"; return; }
+        var rows = res.plan.map(function (w) {
+          var color = w.type === "仕上げ" ? "var(--c-accent)" : w.type === "復習" ? "var(--c-gold)" : "var(--c-brand)";
+          return "<tr><td><strong>第" + w.week + "週</strong><br><span class='tiny muted'>" + w.range + "</span></td>" +
+            "<td><span class='chip' style='background:color-mix(in srgb," + color + " 18%,transparent);color:" + color + "'>" + w.type + "</span> " + w.focus + "</td>" +
+            "<td class='tiny'>" + w.todo + "</td></tr>";
+        }).join("");
+        out.innerHTML =
+          '<div class="callout callout--summary"><div class="callout-title">🎯 試験まであと ' + res.days + ' 日（約' + res.weeks + '週）</div>' +
+          "1週あたり約 " + res.perWeek + " レッスン（1日あたり約 " + res.lessonsPerDay + " レッスン）のペースです。</div>" +
+          '<div class="table-wrap"><table class="data"><thead><tr><th>時期</th><th>やること</th><th>目安</th></tr></thead><tbody>' +
+          rows + "</tbody></table></div>";
+      }
+
+      function renderAll() { renderTop(); renderFieldBars(); renderRadar(); renderSrs(); renderBadges(); }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        Progress.load().then(function () {
+          DATA = Progress.data();
+          renderAll();
+          // 試験日の復元
+          var ex = Store.getExam();
+          if (ex.date) {
+            document.getElementById("exam-date").value = ex.date;
+            var r = Plan.generate(ex.date, DATA.lessons, DATA.fields);
+            if (!r.error) renderPlan(r);
+          }
+          document.addEventListener("store:change", renderAll);
+        });
+
+        document.getElementById("gen-plan").addEventListener("click", function () {
+          var v = document.getElementById("exam-date").value;
+          if (!v) { document.getElementById("plan-out").innerHTML = '<div class="callout callout--trap">受験予定日を入力してください。</div>'; return; }
+          Store.setExam(v);
+          var r = Plan.generate(v, DATA.lessons, DATA.fields);
+          renderPlan(r);
+        });
+
+        // データ管理
+        var io = document.getElementById("io-area");
+        document.getElementById("btn-export").addEventListener("click", function () {
+          io.hidden = false; io.value = Store.exportJSON(); io.select();
+          App.toast("このテキストをコピーして保管してください");
+        });
+        document.getElementById("btn-import").addEventListener("click", function () {
+          if (io.hidden || !io.value.trim()) { io.hidden = false; io.value = ""; io.placeholder = "ここに書き出したJSONを貼り付けて、もう一度「データを読み込む」を押してください"; io.focus(); return; }
+          try { Store.importJSON(io.value); App.toast("読み込みました"); io.hidden = true; renderAll(); }
+          catch (e) { App.toast("JSONの形式が正しくありません"); }
+        });
+        document.getElementById("btn-reset").addEventListener("click", function () {
+          if (confirm("すべての学習データ（進捗・連続日数・成績・バッジ）を削除します。よろしいですか？")) {
+            Store.reset(); App.toast("リセットしました"); renderAll();
+            document.getElementById("plan-out").innerHTML = ""; document.getElementById("exam-date").value = "";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

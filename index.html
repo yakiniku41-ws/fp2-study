@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="" data-page="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FP2級 合格ナビ｜物語と図解でやさしく学ぶ</title>
+  <meta name="description" content="金融知識ゼロから始めるFP2級(日本FP協会)対策サイト。ストーリーと図解、インタラクティブな計算ツール、間隔反復クイズで合格ラインへ。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FP2級 合格ナビ｜物語と図解でやさしく学ぶ">
+  <meta property="og:description" content="金融知識ゼロから始めるFP2級(日本FP協会)対策サイト。ストーリーと図解、インタラクティブな計算ツール、間隔反復クイズで合格ラインへ。">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- テーマのちらつき防止(描画前にlocalStorageのテーマを反映) -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("fp2nav:v1"));
+        var t = s && s.settings && s.settings.theme;
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="chip" style="background:color-mix(in srgb,var(--c-brand) 15%,transparent);color:var(--c-brand)">日本FP協会・資産設計提案業務に対応</span>
+        <h1 style="margin-top:12px">専門用語の壁を、<br>物語と図解で越える。</h1>
+        <p class="lead">金融知識ゼロでも大丈夫。28歳会社員ミナミとFPのタカギ先輩といっしょに、通勤中のスマホ学習でFP2級合格ラインへ。図解・具体例・インタラクティブな計算で「わかる」を積み上げます。</p>
+        <div class="cta-row">
+          <a class="btn btn--primary" id="cta-continue" href="#roadmap">学習をはじめる</a>
+          <a class="btn btn--ghost" href="record/index.html">学習記録を見る</a>
+        </div>
+        <p class="tiny muted" style="margin-top:14px">⚖️ 2025年4月1日時点の法令に基づく ／ 🔒 学習データは端末内にのみ保存</p>
+      </div>
+    </section>
+
+    <!-- 進捗サマリー + 今日の学習 -->
+    <section class="section">
+      <div class="wrap grid grid-2" style="align-items:stretch">
+        <div class="card stack" id="summary-card">
+          <h2 style="margin:0">あなたの進捗</h2>
+          <div style="display:flex;align-items:center;gap:var(--sp-5)">
+            <div id="overall-ring" style="width:150px;flex:0 0 auto"></div>
+            <div class="stack" style="min-width:0">
+              <div class="streak-big">
+                <span class="flame">🔥</span>
+                <div><span class="n" id="streak-n">0</span><span class="muted"> 日連続</span></div>
+              </div>
+              <p class="tiny muted" id="streak-sub" style="margin:0">今日から積み上げよう。</p>
+              <p class="tiny muted" style="margin:0" id="done-sub">完了レッスン 0 / 69</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack" id="today-card">
+          <h2 style="margin:0">今日の学習</h2>
+          <div id="today-body" class="stack">
+            <p class="muted">読み込み中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- すごろくロードマップ -->
+    <section class="section" id="roadmap" style="scroll-margin-top:var(--header-h)">
+      <div class="wrap">
+        <h2>学びのロードマップ</h2>
+        <p class="muted prose">6つの分野を1マスずつ攻略していく“学びのすごろく”。コインをタップして各分野のレッスンへ進もう。頻出・高配点の論点は厚く、周辺論点はコンパクトに設計しています。</p>
+        <div class="card card--pad-lg" style="margin-top:var(--sp-4)">
+          <div id="roadmap-list"><p class="muted">読み込み中…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 特徴 -->
+    <section class="section">
+      <div class="wrap">
+        <h2>このサイトの3つの特徴</h2>
+        <div class="grid grid-3" style="margin-top:var(--sp-4)">
+          <div class="card stack"><div style="font-size:2rem">📖</div><h3 style="margin:0">3層でわかる解説</h3><p class="muted" style="margin:0">①ストーリー→②図解→③試験対応。物語で入り、SVGの図で腹落ちさせ、頻出の罠まで押さえます。</p></div>
+          <div class="card stack"><div style="font-size:2rem">🧮</div><h3 style="margin:0">動く計算ツール</h3><p class="muted" style="margin:0">6つの係数・所得税・法定相続分などを数値を変えて体験。手を動かして定着させます。</p></div>
+          <div class="card stack"><div style="font-size:2rem">🔁</div><h3 style="margin:0">続く仕組み</h3><p class="muted" style="margin:0">連続日数・間隔反復・弱点レーダー・達成バッジ。三日坊主にならない設計です。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- コア(データ・状態) -->
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/badges.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/plan.js"></script>
+  <!-- UI -->
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/tooltip.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- トップページ固有の描画 -->
+  <script>
+    (function () {
+      function renderSummary() {
+        var o = Progress.overall();
+        Charts.render("#overall-ring", Charts.donut(o.total ? o.done / o.total : 0, { size: 150, label: "全体進捗 " + o.pct + "%" }));
+        document.getElementById("done-sub").textContent = "完了レッスン " + o.done + " / " + o.total;
+        var s = Store.getStreak();
+        document.getElementById("streak-n").textContent = s.count;
+        var sub = document.getElementById("streak-sub");
+        if (s.count >= 2) sub.textContent = "自己ベストは " + s.best + " 日。この調子！";
+        else sub.textContent = "今日から積み上げよう。ムリなく毎日15分から。";
+      }
+      function renderToday() {
+        var body = document.getElementById("today-body");
+        var next = Progress.nextLesson();
+        var due = Store.srsDue().length;
+        var html = "";
+        if (next) {
+          var f = Progress.fieldById(next.field);
+          html +=
+            '<a class="card--link card" style="border-color:var(' + f.color + ')" href="lessons/' + next.id + '.html">' +
+              '<span class="chip chip--field" style="background:var(' + f.color + ')">' + f.icon + " " + f.short + "</span>" +
+              '<h3 style="margin:8px 0 2px">' + next.title + "</h3>" +
+              '<p class="tiny muted" style="margin:0">約' + next.min + "分 ・ このレッスンから再開 →</p>" +
+            "</a>";
+        } else {
+          html += '<div class="callout callout--summary"><div class="callout-title">🎉 全レッスン完了！</div>模試と一問一答で仕上げましょう。</div>';
+        }
+        html += '<div class="callout callout--tip"><div class="callout-title">🔁 今日の復習</div>' +
+                (due > 0 ? ("復習する問題が <strong>" + due + "問</strong> あります。") : "今日の復習はありません。新しいレッスンを進めましょう。") +
+                ' <a href="quiz/index.html">一問一答へ</a></div>';
+        body.innerHTML = html;
+      }
+      function renderAll() { renderSummary(); renderToday(); Progress.renderRoadmap("#roadmap-list"); }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        Progress.load().then(function () {
+          renderAll();
+          // 続きから: CTAを次レッスンへ
+          var next = Progress.nextLesson();
+          if (next && Store.doneCount() > 0) {
+            var cta = document.getElementById("cta-continue");
+            cta.textContent = "つづきから学習する";
+            cta.setAttribute("href", "lessons/" + next.id + ".html");
+          }
+          document.addEventListener("store:change", renderAll);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

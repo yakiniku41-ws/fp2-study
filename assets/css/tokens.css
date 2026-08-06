@@ -1,0 +1,117 @@
+/* ============================================================
+   tokens.css — デザイントークン(配色・余白・タイポ・影)
+   すごろくモチーフ / 藍を軸に達成をコーラル・ゴールドで
+   ============================================================ */
+
+:root {
+  /* ---- ベース(ライト) ---- */
+  --c-bg:        #f7f8fb;
+  --c-bg-tint:   #eef1f9;   /* 帯・薄い面 */
+  --c-surface:   #ffffff;
+  --c-ink:       #1c2333;
+  --c-ink-soft:  #5b6478;
+  --c-ink-faint: #8a92a6;
+  --c-brand:     #3a5bd9;
+  --c-brand-ink: #2740a8;   /* brand上の濃い文字/リンクhover */
+  --c-accent:    #ff7a4d;   /* 達成・炎 */
+  --c-gold:      #f2b21a;   /* バッジ */
+  --c-mint:      #22a06b;   /* 正解・成功 */
+  --c-danger:    #e5484d;   /* 誤答・注意 */
+  --c-line:      #e3e7ef;
+  --c-shadow-rgb: 30 41 59;
+
+  /* ---- 分野識別色 ---- */
+  --f-life:    #3a86ff;
+  --f-risk:    #8338ec;
+  --f-finance: #06a77d;
+  --f-tax:     #ef6f53;
+  --f-estate:  #c9a227;
+  --f-inherit: #d1477a;
+
+  /* ---- タイポ ---- */
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+          system-ui, -apple-system, "Segoe UI", Meiryo, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.88rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.18rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.6rem;
+  --lh-body: 1.8;
+  --lh-tight: 1.4;
+  --measure: 42rem;         /* 本文1行の最大幅 */
+
+  /* ---- 余白スケール ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  /* ---- 形状・影 ---- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(var(--c-shadow-rgb) / 0.08);
+  --shadow:    0 4px 14px rgb(var(--c-shadow-rgb) / 0.10);
+  --shadow-lg: 0 12px 32px rgb(var(--c-shadow-rgb) / 0.16);
+
+  /* ---- レイアウト ---- */
+  --wrap: 72rem;
+  --header-h: 56px;
+  --tap: 44px;              /* 最小タップ領域 */
+
+  /* ---- モーション ---- */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur: 0.22s;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   ダークモード
+   1) OSの設定に自動追従
+   2) :root[data-theme] による手動上書きが最優先
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg:        #10141f;
+    --c-bg-tint:   #182034;
+    --c-surface:   #1a2135;
+    --c-ink:       #eef1f7;
+    --c-ink-soft:  #aab3c9;
+    --c-ink-faint: #7b849b;
+    --c-brand:     #6c8bff;
+    --c-brand-ink: #a9bcff;
+    --c-accent:    #ff9068;
+    --c-gold:      #f4c04a;
+    --c-mint:      #35c489;
+    --c-danger:    #ff6b6f;
+    --c-line:      #2a3450;
+    --c-shadow-rgb: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-bg:        #10141f;
+  --c-bg-tint:   #182034;
+  --c-surface:   #1a2135;
+  --c-ink:       #eef1f7;
+  --c-ink-soft:  #aab3c9;
+  --c-ink-faint: #7b849b;
+  --c-brand:     #6c8bff;
+  --c-brand-ink: #a9bcff;
+  --c-accent:    #ff9068;
+  --c-gold:      #f4c04a;
+  --c-mint:      #35c489;
+  --c-danger:    #ff6b6f;
+  --c-line:      #2a3450;
+  --c-shadow-rgb: 0 0 0;
+  color-scheme: dark;
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="quiz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一問一答・分野別クイズ｜FP2級 合格ナビ</title>
+  <meta name="description" content="6分野の一問一答クイズ、間隔反復による今日の復習、6割合格ラインを試す模擬試験。">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script>
+    (function () { try { var s = JSON.parse(localStorage.getItem("fp2nav:v1")); var t = s && s.settings && s.settings.theme; if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="wrap stack-lg">
+      <div>
+        <h1 style="margin-bottom:4px">一問一答・分野別クイズ</h1>
+        <p class="muted" style="margin:0">学科形式の4択クイズ。分野別に集中演習するか、今日の復習・模擬試験に挑戦しましょう。</p>
+      </div>
+
+      <!-- モード選択 -->
+      <div class="card card--pad-lg">
+        <h2 style="margin:0 0 12px">分野を選ぶ</h2>
+        <div id="field-grid" class="grid grid-3"><p class="muted">読み込み中…</p></div>
+
+        <hr>
+
+        <div class="grid grid-2">
+          <div class="card" style="background:var(--c-bg-tint)">
+            <h3 style="margin:0 0 6px">🔁 今日の復習</h3>
+            <p class="tiny muted" style="margin:0 0 10px" id="review-sub">読み込み中…</p>
+            <button class="btn btn--accent btn--block" id="btn-review">今日の復習を始める</button>
+          </div>
+          <div class="card" style="background:var(--c-bg-tint)">
+            <h3 style="margin:0 0 6px">🎓 模擬試験（学科60問）</h3>
+            <p class="tiny muted" style="margin:0 0 10px">6分野から出題。6割正解で合格ラインです。</p>
+            <button class="btn btn--primary btn--block" id="btn-mogi">模擬試験を始める</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- クイズ本体 -->
+      <div id="quiz-area"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/badges.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/plan.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/tooltip.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      var root = "../";
+      var FIELDS = null; // lessons.json の fields
+      var BANK = {};     // fieldId -> questions[]
+      var allQuestionsCache = null;
+
+      function loadBank(fid) {
+        if (BANK[fid]) return Promise.resolve(BANK[fid]);
+        return fetch(root + "assets/data/quiz-" + fid + ".json")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var qs = d.questions.map(function (q) { q.field = fid; return q; });
+            BANK[fid] = qs;
+            return qs;
+          });
+      }
+      function loadAllBanks() {
+        if (allQuestionsCache) return Promise.resolve(allQuestionsCache);
+        return Promise.all(FIELDS.map(function (f) { return loadBank(f.id); }))
+          .then(function (lists) {
+            allQuestionsCache = [].concat.apply([], lists);
+            return allQuestionsCache;
+          });
+      }
+
+      function renderFieldGrid() {
+        var box = document.getElementById("field-grid");
+        box.innerHTML = FIELDS.map(function (f) {
+          var stats = Store.getQuizStats()[f.id];
+          var rate = stats && stats.answered ? Math.round(stats.correct / stats.answered * 100) : null;
+          return '<button class="card--link card" data-field="' + f.id + '" style="text-align:left;border-color:var(' + f.color + ');cursor:pointer;border:1.5px solid var(' + f.color + ')">' +
+            '<span class="chip chip--field" style="background:var(' + f.color + ')">' + f.icon + " " + f.short + "</span>" +
+            '<h3 style="margin:8px 0 2px">' + f.name + "</h3>" +
+            '<p class="tiny muted" style="margin:0">' + (rate !== null ? "正答率 " + rate + "%（" + stats.answered + "問回答）" : "まだ挑戦していません") + "</p>" +
+          "</button>";
+        }).join("");
+        Array.prototype.forEach.call(box.querySelectorAll("[data-field]"), function (btn) {
+          btn.addEventListener("click", function () { startField(btn.getAttribute("data-field")); });
+        });
+      }
+
+      function renderReviewSub() {
+        var due = Store.srsDue().length, total = Store.srsCount();
+        document.getElementById("review-sub").textContent =
+          total === 0 ? "復習キューはまだありません。クイズで間違えた問題が自動登録されます。" :
+          "本日の復習対象：" + due + "問（登録中 " + total + "問）";
+        document.getElementById("btn-review").disabled = due === 0;
+      }
+
+      function scrollToQuiz() {
+        document.getElementById("quiz-area").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+
+      function startField(fid) {
+        var f = FIELDS.filter(function (x) { return x.id === fid; })[0];
+        loadBank(fid).then(function (qs) {
+          var area = document.getElementById("quiz-area");
+          area.innerHTML = '<div class="card" style="border-left:5px solid var(' + f.color + ')"><h2 style="margin:0">' + f.icon + " " + f.name + " クイズ（" + qs.length + "問）</h2></div>";
+          var host = document.createElement("div"); host.style.marginTop = "16px"; area.appendChild(host);
+          Quiz.run(host, qs, { shuffleQuestions: true, recordSrs: true });
+          scrollToQuiz();
+        });
+      }
+
+      function startReview() {
+        var dueIds = Store.srsDue();
+        if (!dueIds.length) return;
+        loadAllBanks().then(function (all) {
+          var map = {}; all.forEach(function (q) { map[q.id] = q; });
+          var qs = dueIds.map(function (id) { return map[id]; }).filter(Boolean);
+          var area = document.getElementById("quiz-area");
+          area.innerHTML = '<div class="card" style="border-left:5px solid var(--c-accent)"><h2 style="margin:0">🔁 今日の復習（' + qs.length + "問）</h2></div>";
+          var host = document.createElement("div"); host.style.marginTop = "16px"; area.appendChild(host);
+          Quiz.run(host, qs, { recordStats: true, recordSrs: true, onFinish: renderReviewSub });
+          scrollToQuiz();
+        });
+      }
+
+      function startMogi() {
+        loadAllBanks().then(function (all) {
+          var picked = Quiz.shuffle(all).slice(0, Math.min(60, all.length));
+          var area = document.getElementById("quiz-area");
+          area.innerHTML = '<div class="card" style="border-left:5px solid var(--c-brand)"><h2 style="margin:0">🎓 模擬試験（学科・' + picked.length + "問）</h2><p class=\"tiny muted\" style=\"margin:4px 0 0\">6割正解で合格ラインです。</p></div>";
+          var host = document.createElement("div"); host.style.marginTop = "16px"; area.appendChild(host);
+          Quiz.run(host, picked, {
+            recordStats: true,
+            onFinish: function (score, total) {
+              if (score / total >= 0.6 && window.Store) Store.awardBadge("mogi-60");
+            }
+          });
+          scrollToQuiz();
+        });
+      }
+
+      document.getElementById("btn-review").addEventListener("click", startReview);
+      document.getElementById("btn-mogi").addEventListener("click", startMogi);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        Progress.load().then(function (d) {
+          FIELDS = d.fields;
+          renderFieldGrid();
+          renderReviewSub();
+          document.addEventListener("store:change", function () { renderFieldGrid(); renderReviewSub(); });
+
+          // ハッシュで直接特定分野へ (#01-life) / #review
+          var hash = location.hash.replace("#", "");
+          if (hash === "review") { setTimeout(startReview, 50); }
+          else if (hash && FIELDS.some(function (f) { return f.id === hash; })) { setTimeout(function () { startField(hash); }, 50); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
